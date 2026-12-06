@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "source": "国立国会図書館雑誌記事索引",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "scope": "個別確認による試験収集。APIによる網羅取得ではない。DOIは別データベースの書誌情報を確認して補記。",
@@ -10,9 +10,10 @@
       "authors": [
         "村田 輝",
         "山崎 みどり",
-        "徳永 結美"
+        "徳永 結美",
+        "宮下 亮子"
       ],
-      "author_list_partial": true,
+      "author_list_partial": false,
       "year": 2003,
       "issue": "67",
       "pages": "37–49",
@@ -23,7 +24,8 @@
       "url": "https://ndlsearch.ndl.go.jp/books/R000000004-I6568927",
       "checked_at": "2026-12-06",
       "affiliation_status": "unverified",
-      "citations": null
+      "citations": null,
+      "author_source": "https://www.jstage.jst.go.jp/browse/jcul/67/0/_contents/-char/ja"
     },
     {
       "id": "R000000004-I8762568",
@@ -40,8 +42,17 @@
       "source": "国立国会図書館雑誌記事索引",
       "url": "https://ndlsearch.ndl.go.jp/books/R000000004-I8762568",
       "checked_at": "2026-12-06",
-      "affiliation_status": "unverified",
-      "citations": null
+      "affiliation_status": "verified",
+      "citations": null,
+      "verified_authors": [
+        {
+          "name": "鈴木 宏子",
+          "university": "千葉大学",
+          "affiliation": "千葉大学情報部学術情報課",
+          "evidence_url": "https://www.jstage.jst.go.jp/article/jcul/79/0/79_1241/_article/-char/ja",
+          "checked_at": "2026-12-06"
+        }
+      ]
     },
     {
       "id": "R000000004-I11031942",
@@ -72,14 +83,23 @@
       "year": 2016,
       "issue": "103",
       "pages": "1–8",
-      "doi": null,
+      "doi": "10.20722/jcul.1428",
       "venue": "大学図書館研究",
       "issn": "0386-0507",
       "source": "国立国会図書館雑誌記事索引",
       "url": "https://ndlsearch.ndl.go.jp/books/R000000004-I027142956",
       "checked_at": "2026-12-06",
-      "affiliation_status": "unverified",
-      "citations": null
+      "affiliation_status": "verified",
+      "citations": null,
+      "verified_authors": [
+        {
+          "name": "杉田 茂樹",
+          "university": "千葉大学",
+          "affiliation": "千葉大学附属図書館",
+          "evidence_url": "https://www.jstage.jst.go.jp/article/jcul/103/0/103_1428/_article/-char/ja",
+          "checked_at": "2026-12-06"
+        }
+      ]
     }
   ]
 }
