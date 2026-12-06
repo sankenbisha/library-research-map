@@ -4,6 +4,7 @@ import argparse, datetime, json, os, time
 from pathlib import Path
 from server import ndl_discover, get
 import urllib.parse
+import urllib.error
 
 def read_data(path):
     if not path.exists(): return {'version':1,'records':[],'runs':[]}
@@ -34,7 +35,14 @@ def collect(args):
     path=Path(args.output)
     data=read_data(path)
     params={'issn':[args.issn],'scope':[args.scope],'from':[str(args.year)],'to':[str(args.year)],'start':[str(args.start)]}
-    response=ndl_discover(params)
+    try:
+        response=ndl_discover(params)
+    except urllib.error.HTTPError as exc:
+        if exc.code == 429:
+            retry=exc.headers.get('Retry-After','not provided') if exc.headers else 'not provided'
+            print('NDL returned 429; collection stopped without retry. Retry-After:',retry)
+            raise SystemExit(75) from None
+        raise
     rows=response['results']
     if response['total'] and not rows: raise ValueError('NDL returned a positive count but no parseable records; inspect parser or start position.')
     if any(not w.get('external') or not w.get('title') for w in rows): raise ValueError('Missing identifier or title; no write performed.')
@@ -47,6 +55,9 @@ def collect(args):
         w['first_collected_at']=old.get('first_collected_at',now)
         w['last_collected_at']=now
         w['collection_scope']=args.scope
+        w['metadata_provider']='National Diet Library'
+        w['metadata_license']='https://creativecommons.org/licenses/by/4.0/'
+        w['metadata_source']='https://ndlsearch.ndl.go.jp/help/api/provider'
         w['query_issn']=args.issn
         existing[w['external']]=w
     # An unavailable OpenAlex API must not discard the NDL collection.
