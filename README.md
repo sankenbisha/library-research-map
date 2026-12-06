@@ -40,3 +40,6 @@ Python/JavaScriptの構文とローカル起動、集計ロジックの基本確
 `python -m unittest discover -s tests` で5件のテストを実行します。認証、ヘルスチェック、APIプロキシ（モック）、リクエスト制限、不正エンドポイントを確認します。実API通信は未検証です。
 
 参考: https://render.com/docs/blueprint-spec
+
+## v0.5
+J-STAGE公式WebAPIのISSN・年・所属検索、50件単位の取得とDOIによるOpenAlex照合、CSV出力。DOI一致率は取得ページ内の照合済み記事が分母。JSTの利用規約を確認し、大量取得は行わない。外部APIの実通信は要確認。

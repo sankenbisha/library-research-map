@@ -68,6 +68,42 @@ def ndl(params):
         results.append({'external':ident or next(iter(candidates),title+'|'+author+'|'+date),'source':'NDL','title':title,'author':author,'date':date,'year':int(y[0]) if y else None,'url':url,'citations':None})
     return {'total':int(total or 0),'results':results}
 
+
+def parse_jstage(raw):
+    root=ET.fromstring(raw)
+    ns={'a':'http://www.w3.org/2005/Atom','p':'http://prismstandard.org/namespaces/basic/2.0/','o':'http://a9.com/-/spec/opensearch/1.1/'}
+    def t(node,path):
+        el=node.find(path,ns)
+        return ' '.join(' '.join(el.itertext()).split()) if el is not None else ''
+    def lang(node,field):
+        return t(node,'a:'+field+'/a:ja') or t(node,'a:'+field+'/a:en')
+    if t(root,'a:result/a:status')!='0':
+        raise ValueError('J-STAGE API: '+(t(root,'a:result/a:message') or 'status missing or nonzero'))
+    total=int(t(root,'o:totalResults'))
+    rows=[]
+    for e in root.findall('a:entry',ns):
+        names=[t(n,'.') for n in e.findall('a:author/a:ja/a:name',ns)]
+        if not any(names): names=[t(n,'.') for n in e.findall('a:author/a:en/a:name',ns)]
+        doi=t(e,'p:doi')
+        url=lang(e,'article_link') or t(e,'a:id')
+        if urllib.parse.urlsplit(url).hostname!='www.jstage.jst.go.jp':
+            url='https://doi.org/'+doi if doi else ''
+        date=t(e,'a:pubyear')
+        rows.append({'external':doi or t(e,'a:id'),'source':'J-STAGE','title':lang(e,'article_title') or t(e,'a:title'),'authors':[n for n in names if n],'year':int(date) if re.fullmatch(r'\d{4}',date) else None,'date':date,'doi':doi,'url':url,'venue':lang(e,'material_title'),'volume':t(e,'p:volume'),'issue':t(e,'p:number'),'citations':None})
+    return {'total':total,'results':rows}
+
+def jstage(params):
+    def first(k,default=''): return params.get(k,[default])[0]
+    issn=first('issn').upper()
+    if not re.fullmatch(r'\d{4}-\d{3}[\dX]',issn): raise ValueError('ISSNは XXXX-XXXX 形式で入力してください。')
+    start=int(first('start','1')); f=int(first('from','2020')); t=int(first('to','2026'))
+    if not 1<=start<=1000 or not 1800<=f<=t<=2100: raise ValueError('検索範囲が不正です。')
+    query={'service':3,'issn':issn,'pubyearfrom':f,'pubyearto':t,'start':start,'count':min(50,1001-start),'sortflg':2}
+    for k in ('affil','article','author'):
+        if first(k): query[k]=first(k)[:150]
+    url='https://api.jstage.jst.go.jp/searchapi/do?'+urllib.parse.urlencode(query)
+    return parse_jstage(get(url))
+
 class Handler(BaseHTTPRequestHandler):
     def send(self,status,body,typ='application/json; charset=utf-8'):
         if not isinstance(body,bytes): body=json.dumps(body,ensure_ascii=False).encode()
@@ -84,6 +120,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if u.path in ('/','/index.html'): return self.send(200,(ROOT/'index.html').read_bytes(),'text/html; charset=utf-8')
             if u.path=='/api/ndl': return self.send(200,ndl(params))
+            if u.path=='/api/jstage': return self.send(200,jstage(params))
             if u.path.startswith('/api/openalex/'):
                 endpoint=u.path.rsplit('/',1)[-1]
                 if endpoint not in ('authors','works'): return self.send(404,{'error':'Unknown endpoint'})

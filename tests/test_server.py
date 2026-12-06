@@ -43,4 +43,19 @@ class ServerTest(unittest.TestCase):
     def test_invalid_endpoint(self):
         with patch.object(server,'HOSTED',False):
             self.assertEqual(self.request('/api/openalex/unknown')[0],404)
+
+    def test_jstage_xml(self):
+        raw=b'''<feed xmlns="http://www.w3.org/2005/Atom" xmlns:p="http://prismstandard.org/namespaces/basic/2.0/" xmlns:o="http://a9.com/-/spec/opensearch/1.1/"><result><status>0</status></result><o:totalResults>1</o:totalResults><entry><article_title><ja>Sample</ja></article_title><author><ja><name>A</name><name>B</name></ja></author><pubyear>2024</pubyear><p:doi>10.1234/test</p:doi><article_link><ja>https://www.jstage.jst.go.jp/article/sample</ja></article_link></entry></feed>'''
+        result=server.parse_jstage(raw)
+        self.assertEqual(result['total'],1)
+        self.assertEqual(result['results'][0]['authors'],['A','B'])
+        self.assertEqual(result['results'][0]['doi'],'10.1234/test')
+        self.assertEqual(result['results'][0]['year'],2024)
+    def test_jstage_api_error(self):
+        with self.assertRaises(ValueError):
+            server.parse_jstage(b'<feed xmlns="http://www.w3.org/2005/Atom"><result><status>1</status><message>invalid query</message></result></feed>')
+    def test_jstage_bad_issn(self):
+        with self.assertRaises(ValueError):
+            server.jstage({'issn':['bad']})
+
 if __name__=='__main__': unittest.main()
