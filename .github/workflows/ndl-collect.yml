@@ -1,0 +1,64 @@
+name: NDL collection trial
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/ndl-collect.yml']
+  workflow_dispatch:
+    inputs:
+      issn:
+        description: 'ISSN (print or online)'
+        required: true
+        default: '0386-0507'
+      year:
+        description: 'Publication year'
+        required: true
+        default: '2025'
+      scope:
+        type: choice
+        options: [zassaku, zassaku-online]
+        default: zassaku
+      start:
+        description: 'Start record (maximum 50 per run)'
+        required: true
+        default: '1'
+permissions:
+  contents: read
+concurrency:
+  group: ndl-collection-trial
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests
+      - name: Check NDL API with a bounded query
+        env:
+          QUERY_ISSN: ${{ inputs.issn || '0386-0507' }}
+          QUERY_YEAR: ${{ inputs.year || '2025' }}
+          QUERY_SCOPE: ${{ inputs.scope || 'zassaku' }}
+          QUERY_START: ${{ inputs.start || '1' }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: python collect_ndl.py --issn="$QUERY_ISSN" --year="$QUERY_YEAR" --scope="$QUERY_SCOPE" --start="$QUERY_START"
+      - name: Check collection result without disclosing individual records
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path('research-data/ndl.json').read_text())
+          r=d['runs'][-1]
+          print('Query:',r['issn'],r['scope'],r['year'])
+          print('Total:',r['total'],'Retrieved:',r['returned'])
+          print('With author:',sum(bool(w.get('authors')) for w in d['records']))
+          print('With year:',sum(bool(w.get('year')) for w in d['records']))
+          print('With DOI:',sum(bool(w.get('doi')) for w in d['records']))
+          print('With stable NDL link:',sum(w.get('url','').startswith('https://ndlsearch.ndl.go.jp/books/') for w in d['records']))
+          assert r['returned'] > 0, 'No records: review query and NDL API specification'
+          PY
+      - name: Generate report for local runner validation only
+        run: python build_static.py
