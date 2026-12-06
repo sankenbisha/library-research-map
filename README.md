@@ -55,3 +55,6 @@ NDLの現在ページから最大3ページを手動収集（追加通信の間�
 
 ## v0.10
 既存のNDL一括収集とSQLite保存を維持し、Neon PostgreSQLのHTTPS接続による永続保存を追加。Renderの環境変数 DATABASE_URL にNeonの接続文字列を設定すると、同じ「サーバー保存」画面から利用可能。未設定時は従来のブラウザ保存を継続。接続文字列をGitHubやHTMLに書かない。版番号で競合を防止。接続先の実通信は要確認。
+
+## GitHub Pages migration
+Static public demo in `docs/index.html` uses only previously curated publication metadata; no API keys or local research data. NDL collection and generated private working files should NOT be committed to this now-public repository without rights and publication review. Use Actions artifacts for working data. Existing Render files retained until migration is verified.
