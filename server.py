@@ -223,6 +223,58 @@ def store_write(path,expected,data):
         return {'enabled':True,'revision':current+1}
     finally: c.close()
 
+
+class NeonNoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+def neon_sql(query, params=()):
+    connection=os.getenv('DATABASE_URL','').strip()
+    u=urllib.parse.urlsplit(connection)
+    host=u.hostname or ''
+    if u.scheme not in ('postgresql','postgres') or not host.endswith('.neon.tech') or not re.fullmatch(r'[a-z0-9.-]+',host) or u.port not in (None,5432):
+        raise RuntimeError('Invalid Neon connection configuration')
+    payload=json.dumps({'query':query,'params':list(params)},ensure_ascii=False).encode()
+    req=urllib.request.Request('https://'+host+'/sql',data=payload,headers={'Content-Type':'application/json','Neon-Connection-String':connection,'Neon-Raw-Text-Output':'true','Neon-Array-Mode':'false'},method='POST')
+    try:
+        with urllib.request.build_opener(NeonNoRedirect()).open(req,timeout=25) as response:
+            result=json.loads(response.read(48_000_000))
+        if not isinstance(result.get('rows'),list):raise RuntimeError('Invalid database response')
+        return result['rows']
+    except Exception:
+        raise RuntimeError('Neon storage unavailable') from None
+
+def neon_init():
+    neon_sql('CREATE TABLE IF NOT EXISTS lrm_snapshots (name text PRIMARY KEY, revision integer NOT NULL, body jsonb NOT NULL, updated_at timestamptz NOT NULL DEFAULT now())')
+
+def neon_read():
+    neon_init()
+    rows=neon_sql("SELECT revision,body::text AS body FROM lrm_snapshots WHERE name='research'")
+    return {'enabled':True,'backend':'neon','revision':int(rows[0]['revision']) if rows else 0,'data':json.loads(rows[0]['body']) if rows else None}
+
+def neon_write(expected,data):
+    if type(expected) is not int or expected<0: raise ValueError('Invalid revision')
+    body=store_validate(data)
+    neon_init()
+    if expected==0:
+        rows=neon_sql("INSERT INTO lrm_snapshots(name,revision,body) VALUES('research',1,$1::jsonb) ON CONFLICT(name) DO NOTHING RETURNING revision",(body,))
+    else:
+        rows=neon_sql("UPDATE lrm_snapshots SET revision=revision+1,body=$2::jsonb,updated_at=now() WHERE name='research' AND revision=$1::integer RETURNING revision",(str(expected),body))
+    if not rows:return {'conflict':True}
+    return {'enabled':True,'backend':'neon','revision':int(rows[0]['revision'])}
+
+def storage_read():
+    if os.getenv('DATABASE_URL','').strip():return neon_read()
+    path=store_path()
+    return store_read(path) if path else {'enabled':False,'reason':'Persistent storage not configured'}
+
+def storage_write(expected,data):
+    if os.getenv('DATABASE_URL','').strip():return neon_write(expected,data)
+    path=store_path()
+    if not path:return {'enabled':False,'error':'Persistent storage not configured'}
+    return store_write(path,expected,data)
+
+
 class Handler(BaseHTTPRequestHandler):
     def send(self,status,body,typ='application/json; charset=utf-8'):
         if not isinstance(body,bytes): body=json.dumps(body,ensure_ascii=False).encode()
@@ -239,8 +291,8 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if u.path in ('/','/index.html'): return self.send(200,(ROOT/'index.html').read_bytes(),'text/html; charset=utf-8')
             if u.path=='/api/storage':
-                path=store_path()
-                return self.send(200,store_read(path) if path else {'enabled':False,'reason':'Persistent storage not configured'})
+                try:return self.send(200,storage_read())
+                except Exception:return self.send(503,{'error':'Storage unavailable'})
             if u.path=='/api/ndl': return self.send(200,ndl(params))
             if u.path=='/api/ndl/discover': return self.send(200,ndl_discover(params))
             if u.path=='/api/jstage': return self.send(200,jstage(params))
@@ -266,14 +318,12 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(403,{'error':'Invalid write request'})
         if not take_request() or not SLOTS.acquire(blocking=False): return self.send(429,{'error':'API request limit; retry later'})
         try:
-            path=store_path()
-            if not path: return self.send(503,{'error':'Persistent storage not configured'})
             size=int(self.headers.get('Content-Length','0'))
             if not 0<size<=STORE_LIMIT: return self.send(413,{'error':'Invalid snapshot size'})
             payload=json.loads(self.rfile.read(size))
             if not isinstance(payload,dict): raise ValueError('Invalid request')
-            result=store_write(path,payload.get('expectedRevision'),payload.get('data'))
-            return self.send(409 if result.get('conflict') else 200,result)
+            result=storage_write(payload.get('expectedRevision'),payload.get('data'))
+            return self.send(409 if result.get('conflict') else 503 if result.get('enabled') is False else 200,result)
         except (ValueError,TypeError) as e: return self.send(400,{'error':str(e)})
         except Exception: return self.send(503,{'error':'Storage unavailable'})
         finally: SLOTS.release()

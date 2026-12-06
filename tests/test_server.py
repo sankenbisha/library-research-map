@@ -83,4 +83,19 @@ class ServerTest(unittest.TestCase):
             data['db']['demo']=True
             with self.assertRaises(ValueError): server.store_write(path,1,data)
 
+
+    def test_neon_snapshot_revision(self):
+        data={'version':1,'archive':{'version':1,'records':[],'history':[]},'db':{'people':[],'works':[],'demo':False}}
+        with patch.object(server,'neon_sql',side_effect=[[],[{'revision':'1'}]]) as sql:
+            self.assertEqual(server.neon_write(0,data)['revision'],1)
+            self.assertIn('ON CONFLICT',sql.call_args.args[0])
+        with patch.object(server,'neon_sql',side_effect=[[],[]]) as sql:
+            self.assertTrue(server.neon_write(1,data)['conflict'])
+            self.assertIn('revision=$1::integer',sql.call_args.args[0])
+        with patch.object(server,'neon_sql',side_effect=[[],[{'revision':'1','body':json.dumps(data)}]]):
+            self.assertEqual(server.neon_read()['data'],data)
+    def test_neon_rejects_other_hosts(self):
+        with patch.dict(server.os.environ,{'DATABASE_URL':'postgresql://user:secret@example.com/db'}):
+            with self.assertRaises(RuntimeError): server.neon_sql('SELECT 1')
+
 if __name__=='__main__': unittest.main()
