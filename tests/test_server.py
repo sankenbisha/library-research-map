@@ -69,4 +69,18 @@ class ServerTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             server.ndl_discover({'scope':['zassaku']})
 
+
+    def test_storage_revision_and_conflict(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/'test.sqlite3'
+            data={'version':1,'archive':{'version':1,'records':[],'history':[]},'db':{'people':[],'works':[],'demo':False}}
+            self.assertEqual(server.store_read(path)['revision'],0)
+            self.assertEqual(server.store_write(path,0,data)['revision'],1)
+            self.assertTrue(server.store_write(path,0,data)['conflict'])
+            self.assertEqual(server.store_read(path)['data'],data)
+            data['db']['demo']=True
+            with self.assertRaises(ValueError): server.store_write(path,1,data)
+
 if __name__=='__main__': unittest.main()

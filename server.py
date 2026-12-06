@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Local server and password-protected hosted beta. No dependencies."""
 import os, json, re, urllib.request, urllib.parse, urllib.error, xml.etree.ElementTree as ET
-import base64, hmac, time, threading
+import base64, hmac, time, threading, sqlite3
 from collections import deque
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from pathlib import Path
@@ -173,6 +173,56 @@ def parse_ndl_discovery(raw):
         rows.append({'external':ident or uri,'source':'NDL','title':title,'authors':author_names(n),'year':int(y[0]) if y else None,'date':date,'doi':doi,'url':uri,'venue':venue,'citations':None})
     return {'total':int(total),'results':rows}
 
+
+# No hosted filesystem fallback: an explicitly provisioned persistent mount is required.
+STORE_LIMIT=8_000_000
+def store_path():
+    value=os.getenv('LRM_DATA_DIR','').strip()
+    if not value: return None
+    path=Path(value)
+    if not path.is_absolute() or not path.is_dir(): raise ValueError('LRM_DATA_DIR must be an existing absolute directory')
+    return path/'research.sqlite3'
+
+def store_connect(path):
+    c=sqlite3.connect(path,timeout=10,isolation_level=None)
+    c.execute('CREATE TABLE IF NOT EXISTS snapshots (name TEXT PRIMARY KEY, revision INTEGER NOT NULL, body TEXT NOT NULL)')
+    return c
+
+def store_read(path):
+    c=store_connect(path)
+    try:
+        row=c.execute("SELECT revision,body FROM snapshots WHERE name='research'").fetchone()
+        return {'enabled':True,'revision':row[0] if row else 0,'data':json.loads(row[1]) if row else None}
+    finally: c.close()
+
+def store_validate(data):
+    if not isinstance(data,dict) or data.get('version')!=1: raise ValueError('Invalid snapshot version')
+    a=data.get('archive'); d=data.get('db')
+    if not isinstance(a,dict) or a.get('version')!=1 or not isinstance(a.get('records'),list) or not isinstance(a.get('history'),list): raise ValueError('Invalid archive')
+    if not isinstance(d,dict) or not isinstance(d.get('people'),list) or not isinstance(d.get('works'),list) or not isinstance(d.get('demo'),bool): raise ValueError('Invalid research database')
+    if any(not isinstance(w,dict) or w.get('source')!='NDL' or not isinstance(w.get('external'),str) or not w['external'] or not isinstance(w.get('title'),str) or not isinstance(w.get('authors'),list) or not all(isinstance(x,str) for x in w['authors']) for w in a['records']): raise ValueError('Invalid archive record')
+    if any(not isinstance(x,dict) for x in d['people']+d['works']+a['history']): raise ValueError('Invalid snapshot row')
+    if d['demo']: raise ValueError('Demo data cannot be uploaded')
+    body=json.dumps(data,ensure_ascii=False,allow_nan=False,separators=(',',':'))
+    if len(body.encode())>STORE_LIMIT: raise ValueError('Snapshot too large')
+    return body
+
+def store_write(path,expected,data):
+    if type(expected) is not int or expected<0: raise ValueError('Invalid revision')
+    body=store_validate(data)
+    c=store_connect(path)
+    try:
+        c.execute('BEGIN IMMEDIATE')
+        row=c.execute("SELECT revision FROM snapshots WHERE name='research'").fetchone()
+        current=row[0] if row else 0
+        if current!=expected:
+            c.rollback()
+            return {'conflict':True,'revision':current}
+        c.execute("INSERT INTO snapshots(name,revision,body) VALUES('research',?,?) ON CONFLICT(name) DO UPDATE SET revision=excluded.revision,body=excluded.body",(current+1,body))
+        c.commit()
+        return {'enabled':True,'revision':current+1}
+    finally: c.close()
+
 class Handler(BaseHTTPRequestHandler):
     def send(self,status,body,typ='application/json; charset=utf-8'):
         if not isinstance(body,bytes): body=json.dumps(body,ensure_ascii=False).encode()
@@ -188,6 +238,9 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(429,{'error':'API request limit; retry later'})
         try:
             if u.path in ('/','/index.html'): return self.send(200,(ROOT/'index.html').read_bytes(),'text/html; charset=utf-8')
+            if u.path=='/api/storage':
+                path=store_path()
+                return self.send(200,store_read(path) if path else {'enabled':False,'reason':'Persistent storage not configured'})
             if u.path=='/api/ndl': return self.send(200,ndl(params))
             if u.path=='/api/ndl/discover': return self.send(200,ndl_discover(params))
             if u.path=='/api/jstage': return self.send(200,jstage(params))
@@ -205,6 +258,25 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as e: return self.send(502,{'error':'External connection failed: '+type(e).__name__})
         finally:
             if is_api: SLOTS.release()
+    def do_POST(self):
+        if not authorized(self.headers.get('Authorization','')): return self.send(401,{'error':'Unauthorized'})
+        if self.path!='/api/storage': return self.send(404,{'error':'Not found'})
+        # A cross-origin form cannot send this header; no CORS is enabled.
+        if self.headers.get('X-LRM-Write')!='1' or self.headers.get('Content-Type','').split(';')[0]!='application/json':
+            return self.send(403,{'error':'Invalid write request'})
+        if not take_request() or not SLOTS.acquire(blocking=False): return self.send(429,{'error':'API request limit; retry later'})
+        try:
+            path=store_path()
+            if not path: return self.send(503,{'error':'Persistent storage not configured'})
+            size=int(self.headers.get('Content-Length','0'))
+            if not 0<size<=STORE_LIMIT: return self.send(413,{'error':'Invalid snapshot size'})
+            payload=json.loads(self.rfile.read(size))
+            if not isinstance(payload,dict): raise ValueError('Invalid request')
+            result=store_write(path,payload.get('expectedRevision'),payload.get('data'))
+            return self.send(409 if result.get('conflict') else 200,result)
+        except (ValueError,TypeError) as e: return self.send(400,{'error':str(e)})
+        except Exception: return self.send(503,{'error':'Storage unavailable'})
+        finally: SLOTS.release()
     def log_message(self,format,*args): pass
 
 if __name__=='__main__':
