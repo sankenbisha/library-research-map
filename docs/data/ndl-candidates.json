@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "source": "国立国会図書館雑誌記事索引",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "scope": "個別確認による試験収集。APIによる網羅取得ではない。DOIは別データベースの書誌情報を確認して補記。",
+  "records": [
+    {
+      "id": "R000000004-I6568927",
+      "title": "教育情報案内パスファインダーによるレファレンスサービスのWebへの展開--東京学芸大学附属図書館における教育情報ポータルサイト\"E-TOPIA\"",
+      "authors": [
+        "村田 輝",
+        "山崎 みどり",
+        "徳永 結美"
+      ],
+      "author_list_partial": true,
+      "year": 2003,
+      "issue": "67",
+      "pages": "37–49",
+      "doi": "10.20722/jcul.1107",
+      "venue": "大学図書館研究",
+      "issn": "0386-0507",
+      "source": "国立国会図書館雑誌記事索引",
+      "url": "https://ndlsearch.ndl.go.jp/books/R000000004-I6568927",
+      "checked_at": "2026-12-06",
+      "affiliation_status": "unverified",
+      "citations": null
+    },
+    {
+      "id": "R000000004-I8762568",
+      "title": "構築5年,運用2年目の機関リポジトリ--千葉大学CURATORの今",
+      "authors": [
+        "鈴木 宏子"
+      ],
+      "year": 2007,
+      "issue": "79",
+      "pages": "9–17",
+      "doi": "10.20722/jcul.1241",
+      "venue": "大学図書館研究",
+      "issn": "0386-0507",
+      "source": "国立国会図書館雑誌記事索引",
+      "url": "https://ndlsearch.ndl.go.jp/books/R000000004-I8762568",
+      "checked_at": "2026-12-06",
+      "affiliation_status": "unverified",
+      "citations": null
+    },
+    {
+      "id": "R000000004-I11031942",
+      "title": "The future is now--実務担当者が作る機関リポジトリコミュニティ",
+      "authors": [
+        "杉田 茂樹",
+        "鈴木 雅子",
+        "山本 和雄"
+      ],
+      "year": 2010,
+      "issue": "90",
+      "pages": "35–45",
+      "doi": "10.20722/jcul.29",
+      "venue": "大学図書館研究",
+      "issn": "0386-0507",
+      "source": "国立国会図書館雑誌記事索引",
+      "url": "https://ndlsearch.ndl.go.jp/books/R000000004-I11031942",
+      "checked_at": "2026-12-06",
+      "affiliation_status": "unverified",
+      "citations": null
+    },
+    {
+      "id": "R000000004-I027142956",
+      "title": "学術情報流通の逆転",
+      "authors": [
+        "杉田 茂樹"
+      ],
+      "year": 2016,
+      "issue": "103",
+      "pages": "1–8",
+      "doi": null,
+      "venue": "大学図書館研究",
+      "issn": "0386-0507",
+      "source": "国立国会図書館雑誌記事索引",
+      "url": "https://ndlsearch.ndl.go.jp/books/R000000004-I027142956",
+      "checked_at": "2026-12-06",
+      "affiliation_status": "unverified",
+      "citations": null
+    }
+  ]
+}
