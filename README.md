@@ -52,3 +52,6 @@ NDL検索結果をブラウザ内の収集庫にページ単位で保存。識�
 
 ## v0.9
 NDLの現在ページから最大3ページを手動収集（追加通信の間隔1.5秒、停止・ページ単位保存）。任意のSQLiteサーバースナップショット保存を追加。Render無料プランでは未設定のまま使用すること。永続ディスクを契約・マウントした場合のみ、既存の絶対パスをLRM_DATA_DIRに指定する。無料インスタンスの一時ファイルシステムを永続保存に使わない。認証済み・明示的な保存/復元、版番号の競合検知、全データJSON出力。自動同期や定期収集は未実装。
+
+## GitHub-only migration (v1.0 draft)
+Private collection: GitHub Actions → NDL SRU → optional OpenAlex DOI enrichment → private versioned JSON → offline HTML artifact. No Render dependency in this path. One manually initiated page per workflow run; verify metadata and terms before increasing collection. Repository Actions secret `OPENALEX_API_KEY` is optional; never place secrets in committed files. Run NDL research collection (private) from Actions. Download the offline-research-report artifact, unzip and open index.html. The existing Render app remains unchanged pending migration. GitHub Pages is NOT enabled; public visibility requires a separate decision and rights review. The generated report does not import the browser-only data of the existing application. No cron yet.

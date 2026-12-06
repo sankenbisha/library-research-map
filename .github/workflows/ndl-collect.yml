@@ -1,0 +1,59 @@
+name: NDL research collection (private)
+on:
+  workflow_dispatch:
+    inputs:
+      issn:
+        description: 'ISSN (print or online)'
+        required: true
+        default: '0386-0507'
+      year:
+        description: 'Publication year'
+        required: true
+        default: '2025'
+      scope:
+        type: choice
+        options: [zassaku, zassaku-online]
+        default: zassaku
+      start:
+        description: 'Start record (one page, maximum 50)'
+        required: true
+        default: '1'
+permissions:
+  contents: write
+concurrency:
+  group: ndl-research-collection
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests
+      - name: Collect one bounded NDL page
+        env:
+          QUERY_ISSN: ${{ inputs.issn }}
+          QUERY_YEAR: ${{ inputs.year }}
+          QUERY_SCOPE: ${{ inputs.scope }}
+          QUERY_START: ${{ inputs.start }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: python collect_ndl.py --issn="$QUERY_ISSN" --year="$QUERY_YEAR" --scope="$QUERY_SCOPE" --start="$QUERY_START"
+      - run: python build_static.py
+      - name: Commit private collection data
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add research-data/ndl.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update NDL collection data'
+            git push origin HEAD:main
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline-research-report
+          path: offline-report/index.html
+          retention-days: 30
