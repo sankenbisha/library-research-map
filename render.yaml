@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: library-research-map
+    runtime: python
+    plan: free
+    buildCommand: python -m unittest discover -s tests
+    startCommand: python server.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: HOSTED
+        value: '1'
+      - key: SITE_USER
+        value: research
+      - key: SITE_PASSWORD
+        generateValue: true
+      - key: OPENALEX_API_KEY
+        sync: false
