@@ -104,6 +104,75 @@ def jstage(params):
     url='https://api.jstage.jst.go.jp/searchapi/do?'+urllib.parse.urlencode(query)
     return parse_jstage(get(url))
 
+
+def ndl_discover(params):
+    def first(k,default=''): return params.get(k,[default])[0].strip()
+    def quote(s): return '"'+s.replace('"',' ').replace('\\',' ')+'"'
+    clauses=[]
+    issn=first('issn').upper()
+    if issn:
+        if not re.fullmatch(r'\d{4}-\d{3}[\dX]',issn): raise ValueError('ISSNの形式を確認してください。')
+        clauses.append('issn = '+quote(issn))
+    for k,idx in [('title','title'),('author','creator'),('keyword','anywhere')]:
+        if first(k): clauses.append(idx+' = '+quote(first(k)[:200]))
+    if not clauses: raise ValueError('ISSN、タイトル、著者、キーワードのいずれかが必要です。')
+    scope=first('scope','zassaku')
+    if scope not in ('zassaku','all'): raise ValueError('検索対象が不正です。')
+    if scope=='zassaku': clauses.append('dpid = "zassaku"')
+    start=int(first('start','1')); f=int(first('from','2020')); t=int(first('to','2026'))
+    if not 1<=start<=1000 or not 1800<=f<=t<=2100: raise ValueError('検索範囲が不正です。')
+    clauses.extend(['from = '+str(f),'until = '+str(t)])
+    q={'operation':'searchRetrieve','version':'1.2','recordSchema':'dcndl','recordPacking':'xml','startRecord':start,'maximumRecords':min(50,1001-start),'query':' AND '.join(clauses)}
+    return parse_ndl_discovery(get('https://ndlsearch.ndl.go.jp/api/sru?'+urllib.parse.urlencode(q)))
+
+def parse_ndl_discovery(raw):
+    root=ET.fromstring(raw)
+    ns={'s':'http://www.loc.gov/zing/srw/','dc':'http://purl.org/dc/elements/1.1/','dct':'http://purl.org/dc/terms/','rdf':'http://www.w3.org/1999/02/22-rdf-syntax-ns#','dcndl':'http://ndl.go.jp/dcndl/terms/','foaf':'http://xmlns.com/foaf/0.1/','rdfs':'http://www.w3.org/2000/01/rdf-schema#'}
+    diag=root.find('.//{http://www.loc.gov/zing/srw/diagnostic/}message')
+    if diag is not None: raise ValueError('NDL SRU: '+str(diag.text))
+    total=root.findtext('.//s:numberOfRecords',namespaces=ns)
+    if total is None: raise ValueError('NDL SRU: numberOfRecords missing')
+    def txt(e):
+        return ' '.join(' '.join(e.itertext()).split()) if e is not None else ''
+    def first(node,*paths):
+        for path in paths:
+            e=node.find(path,ns)
+            if txt(e): return txt(e)
+        return ''
+    def author_names(node):
+        names=[]
+        for path in ('dc:creator','dct:creator'):
+            for e in node.findall(path,ns):
+                value=first(e,'.//foaf:name','.//rdfs:label') or txt(e)
+                if value and value not in names: names.append(value)
+        return names
+    rows=[]
+    for rec in root.findall('.//s:record',ns):
+        data=rec.find('s:recordData',ns)
+        if data is None: continue
+        # Use the primary bibliographic resource, not the nested journal or parent record.
+        nodes=[e for e in data.iter() if e.tag.endswith('BibliographicResource') and first(e,'dct:title','dc:title')]
+        if not nodes: nodes=[e for e in data.iter() if first(e,'dct:title','dc:title')]
+        if not nodes: continue
+        n=nodes[0]
+        title=first(n,'dct:title/rdf:Description/rdf:value','dct:title/rdf:Description/rdfs:label','dct:title','dc:title')
+        date=first(n,'dct:issued','dc:date','dct:date')
+        y=re.search(r'(?:18|19|20)\d{2}',date)
+        doi=''
+        for e in list(n.findall('dct:identifier',ns))+list(n.findall('dc:identifier',ns)):
+            typ=e.get('{'+ns['rdf']+'}datatype','')
+            value=txt(e)
+            if typ.endswith('DOI') or value.startswith(('https://doi.org/','http://doi.org/')):
+                m=re.search(r'10\.\d{4,9}/\S+',value,re.I)
+                if m: doi=m[0];break
+        ident=rec.findtext('s:recordIdentifier',default='',namespaces=ns) or n.get('{'+ns['rdf']+'}about','')
+        uri=n.get('{'+ns['rdf']+'}about','')
+        if not uri.startswith('https://ndlsearch.ndl.go.jp/books/'):
+            uri='https://ndlsearch.ndl.go.jp/search?'+urllib.parse.urlencode({'keyword':title})
+        venue=first(n,'dct:isPartOf/rdf:Description/dct:title','dct:isPartOf/rdf:Description/dc:title','dcndl:publicationName','dc:source')
+        rows.append({'external':ident or uri,'source':'NDL','title':title,'authors':author_names(n),'year':int(y[0]) if y else None,'date':date,'doi':doi,'url':uri,'venue':venue,'citations':None})
+    return {'total':int(total),'results':rows}
+
 class Handler(BaseHTTPRequestHandler):
     def send(self,status,body,typ='application/json; charset=utf-8'):
         if not isinstance(body,bytes): body=json.dumps(body,ensure_ascii=False).encode()
@@ -120,6 +189,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if u.path in ('/','/index.html'): return self.send(200,(ROOT/'index.html').read_bytes(),'text/html; charset=utf-8')
             if u.path=='/api/ndl': return self.send(200,ndl(params))
+            if u.path=='/api/ndl/discover': return self.send(200,ndl_discover(params))
             if u.path=='/api/jstage': return self.send(200,jstage(params))
             if u.path.startswith('/api/openalex/'):
                 endpoint=u.path.rsplit('/',1)[-1]

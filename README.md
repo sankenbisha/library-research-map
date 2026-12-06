@@ -43,3 +43,6 @@ Python/JavaScriptの構文とローカル起動、集計ロジックの基本確
 
 ## v0.5
 J-STAGE公式WebAPIのISSN・年・所属検索、50件単位の取得とDOIによるOpenAlex照合、CSV出力。DOI一致率は取得ページ内の照合済み記事が分母。JSTの利用規約を確認し、大量取得は行わない。外部APIの実通信は要確認。
+
+## v0.7
+NDLサーチを既定の文献調査起点に変更。雑誌記事索引(zassaku)またはAPI全提供対象を指定し、ISSN・題名・著者・キーワード・刊行年で検索。J-STAGE起点も維持。OpenAlex DOI照合と個別書誌確認、ISSN指定時のJ-STAGE API補完に対応。NDL SRU実通信は要検証。継続取得前にはNDLへの利用連絡を検討する。

@@ -58,4 +58,15 @@ class ServerTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             server.jstage({'issn':['bad']})
 
+
+    def test_ndl_discovery_xml(self):
+        raw=b'''<searchRetrieveResponse xmlns="http://www.loc.gov/zing/srw/"><numberOfRecords>1</numberOfRecords><records><record><recordData><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dct="http://purl.org/dc/terms/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcndl="http://ndl.go.jp/dcndl/terms/"><dcndl:BibliographicResource rdf:about="https://ndlsearch.ndl.go.jp/books/example"><dct:title>Article</dct:title><dc:creator>Author</dc:creator><dct:issued>2024</dct:issued><dct:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/DOI">10.1234/a</dct:identifier></dcndl:BibliographicResource></rdf:RDF></recordData></record></records></searchRetrieveResponse>'''
+        r=server.parse_ndl_discovery(raw)
+        self.assertEqual(r['total'],1)
+        self.assertEqual(r['results'][0]['authors'],['Author'])
+        self.assertEqual(r['results'][0]['doi'],'10.1234/a')
+    def test_ndl_discovery_requires_search(self):
+        with self.assertRaises(ValueError):
+            server.ndl_discover({'scope':['zassaku']})
+
 if __name__=='__main__': unittest.main()
