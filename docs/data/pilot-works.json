@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "scope": "J-STAGE pilot; not a comprehensive census",
+  "records": [
+    {
+      "title": "名古屋大学学術機関リポジトリ「NAGOYA Repository」における論文及び研究データ登録の実際と課題",
+      "doi": "10.18919/jkg.74.10_429",
+      "year": 2024,
+      "venue": "情報の科学と技術",
+      "type": "事例報告",
+      "authors": [
+        {
+          "university": "名古屋大学",
+          "name": "田中 幸恵"
+        }
+      ],
+      "citations": null
+    },
+    {
+      "title": "《事例２》公共図書館と大学図書館の一体的運営～箕面市立船場図書館／大阪大学外国学図書館の事例報告～",
+      "doi": "10.20628/toshokankai.77.6_304",
+      "year": 2026,
+      "venue": "図書館界",
+      "type": "事例報告",
+      "authors": [
+        {
+          "university": "大阪大学",
+          "name": "檜原 啓一"
+        }
+      ],
+      "citations": null
+    },
+    {
+      "title": "転換契約への移行と大学図書館コンソーシアム連合（JUSTICE）のオープンアクセスに関する取り組み",
+      "doi": "10.18919/jkg.73.8_318",
+      "year": 2023,
+      "venue": "情報の科学と技術",
+      "type": "特集記事",
+      "authors": [
+        {
+          "university": "東京大学",
+          "name": "平田 義郎"
+        },
+        {
+          "university": "九州大学",
+          "name": "金子 芙弥"
+        },
+        {
+          "university": "宮崎大学",
+          "name": "野中 真美"
+        }
+      ],
+      "citations": null
+    },
+    {
+      "title": "新潟大学附属図書館における学内外連携について",
+      "doi": "10.20722/jcul.2190",
+      "year": 2025,
+      "venue": "大学図書館研究",
+      "type": "小特集記事",
+      "authors": [
+        {
+          "university": "新潟大学",
+          "name": "樋浦 真弓"
+        },
+        {
+          "university": "新潟大学",
+          "name": "田中 亜希子"
+        },
+        {
+          "university": "新潟大学",
+          "name": "関澤 智子"
+        },
+        {
+          "university": "新潟大学",
+          "name": "平田 完"
+        },
+        {
+          "university": "新潟大学",
+          "name": "棚橋 是之"
+        }
+      ],
+      "citations": null
+    }
+  ]
+}
