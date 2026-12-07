@@ -1,0 +1,20 @@
+name: NDL journal master validation
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/ndl-journal-master.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python collect_ndl_journal_master.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: journal-master
+          path: journal-master.json
+          retention-days: 7
