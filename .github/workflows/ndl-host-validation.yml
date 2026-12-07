@@ -1,0 +1,14 @@
+name: NDL host matching validation
+on:
+  push:
+    branches: [main]
+    paths: ['collect_ndl_weekly.py', 'tests/test_ndl_host_matching.py', '.github/workflows/ndl-host-validation.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m unittest discover -s tests
