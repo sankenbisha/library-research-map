@@ -14,7 +14,7 @@ JOURNALS={
  '1344-8668':'日本図書館情報学会誌',
  '0445-2429':'医学図書館',
  '0040-9669':'図書館界',
- '0022-4375':'図書館雑誌',
+ '0385-4000':'図書館雑誌',
 }
 def norm(s):
     return unicodedata.normalize('NFKC',s).strip()
@@ -29,12 +29,12 @@ def parse_record(r):
     leader=r.findtext(NS+'leader',default='')
     if len(leader)>5 and leader[5]=='d':
         return None
-    issns=vals(r,'022','a')
+    issns=vals(r,'022','a')+vals(r,'773','x')
     venue=one(r,'773','t')
     # Exact title or title with statement of responsibility, not arbitrary substring.
     match=next((JOURNALS[x] for x in issns if x in JOURNALS),None)
     if not match:
-        title=norm(venue).split(' / ')[0].split(' : ')[0].strip()
+        title=re.split(r'\s*[:=/／：＝]\s*',norm(venue),maxsplit=1)[0].strip()
         match=next((v for v in JOURNALS.values() if norm(v)==title),None)
     if not match:return None
     title=one(r,'245','a')
