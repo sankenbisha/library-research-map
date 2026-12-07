@@ -1,0 +1,24 @@
+name: NDL snapshot extraction validation
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/ndl-snapshot-extract.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests
+      - run: python trial_snapshot_extract.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: snapshot-extraction
+          path: snapshot-extracted.json
+          retention-days: 7
