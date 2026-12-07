@@ -26,6 +26,10 @@ for line in objects:
     data=git('cat-file','blob',sha.decode())
     # This scanner's own regex literals are not secrets.
     if path==b'audit_git_secrets.py':continue
+    # Ignore only the exact existing negative-test fixture on the reserved domain.
+    # Other credential URLs in the same file are still scanned.
+    if path==b'tests/test_server.py':
+        data=data.replace("postgresql://user:secret@example.com/db".encode('utf-8'),b'[reserved-domain test fixture]')
     for label,pattern in patterns.items():
         if pattern.search(data):hits.add((label,path.decode('utf-8','replace')))
 print('Commits:',len(git('rev-list','--all').splitlines()))
