@@ -2,7 +2,7 @@ name: NDL journal master validation
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/ndl-journal-master.yml']
+    paths: ['.github/workflows/ndl-journal-master.yml', 'collect_ndl_journal_master.py']
   workflow_dispatch:
 permissions:
   contents: read
