@@ -19,11 +19,16 @@ def parse(raw):
     data=[dict(zip(FIELDS,r)) for r in rows]
     if not all(re.fullmatch(r'[cdu]',r['publication_status']) for r in data):raise ValueError('Unexpected publication status column')
     return data
+def canonical(s):
+    return re.sub(r'\s+', '', unicodedata.normalize('NFKC',s)).casefold()
 def select(data):
     result=[]
     for r in data:
         title=unicodedata.normalize('NFKC',r['title'])
-        exact=r['issn'] in JOURNALS or any(title.split(' : ')[0].split(' / ')[0]==v for v in JOURNALS.values())
+        issns=re.findall(r'\d{4}-?\d{3}[\dXx]',unicodedata.normalize('NFKC',r['issn']))
+        issns={v[:4]+'-'+v[-4:].upper() for v in issns}
+        main=re.split(r'\s*[:=/／：＝]\s*',title,maxsplit=1)[0]
+        exact=bool(issns.intersection(JOURNALS)) or any(canonical(main)==canonical(v) for v in JOURNALS.values())
         if exact or re.search(r'図書館|図書情報|図書館情報',title):
             result.append(dict(r,selection='core' if exact else 'title_candidate'))
     return result
@@ -41,6 +46,6 @@ def main():
     data=parse(raw); selected=select(data)
     print('Journal rows:',len(data),'Selected:',len(selected),'Core:',sum(r['selection']=='core' for r in selected))
     for r in selected:
-        if r['selection']=='core':print(r['bib_id'],r['issn'],r['title'],r['coverage'])
+        if r['selection']=='core' or any(canonical(v) in canonical(r['title']) for v in JOURNALS.values()):print(r['bib_id'],r['issn'],r['title'],r['coverage'])
     Path('journal-master.json').write_text(json.dumps({'source':URL,'total':len(data),'records':selected},ensure_ascii=False,indent=2),encoding='utf-8')
 if __name__=='__main__':main()
