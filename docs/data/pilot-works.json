@@ -109,6 +109,24 @@
         }
       ],
       "citations": null
+    },
+    {
+      "title": "通信制大学の特徴を活かした遠隔図書館サービスのあり方：放送大学附属図書館の取組",
+      "doi": "10.20722/jcul.2215",
+      "year": 2026,
+      "venue": "大学図書館研究",
+      "type": "論文",
+      "authors": [
+        {
+          "university": "放送大学",
+          "name": "匂坂 佳代子"
+        },
+        {
+          "university": "放送大学",
+          "name": "林 由美子"
+        }
+      ],
+      "citations": null
     }
   ]
 }
