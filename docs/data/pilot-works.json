@@ -127,6 +127,28 @@
         }
       ],
       "citations": null
+    },
+    {
+      "title": "自動書庫解体後の資料整理：九州大学筑紫図書館の場合",
+      "doi": "10.20722/jcul.2205",
+      "year": 2026,
+      "venue": "大学図書館研究",
+      "type": "小特集記事",
+      "authors": [
+        {
+          "university": "九州大学",
+          "name": "山口 良子"
+        },
+        {
+          "university": "九州大学",
+          "name": "三坂 雅子"
+        },
+        {
+          "university": "九州大学",
+          "name": "河上 章彦"
+        }
+      ],
+      "citations": null
     }
   ]
 }
