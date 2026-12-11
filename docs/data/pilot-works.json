@@ -165,6 +165,59 @@
       ],
       "citations": null,
       "source": "https://www.jstage.jst.go.jp/article/jcul/121/0/121_2138/_article/-char/ja/"
+    },
+    {
+      "title": "私立大学における機関リポジトリの構築と運用",
+      "doi": "10.20722/jcul.28",
+      "year": 2010,
+      "venue": "大学図書館研究",
+      "type": "論文",
+      "authors": [
+        {
+          "university": "関東学院大学",
+          "name": "外崎 みゆき",
+          "affiliation": "関東学院大学図書館運営課"
+        }
+      ],
+      "citations": null,
+      "source": "https://www.jstage.jst.go.jp/article/jcul/90/0/90_28/_article/-char/ja"
+    },
+    {
+      "title": "埼玉医科大学における図書館システム更改の事例報告",
+      "doi": "10.1241/johokanri.60.110",
+      "year": 2017,
+      "venue": "情報管理",
+      "type": "事例報告",
+      "authors": [
+        {
+          "university": "埼玉医科大学",
+          "name": "廣瀬 洋",
+          "affiliation": "埼玉医科大学附属図書館"
+        }
+      ],
+      "citations": null,
+      "source": "https://www.jstage.jst.go.jp/article/johokanri/60/2/60_110/_html/-char/ja"
+    },
+    {
+      "title": "日本資料専門家欧州協会（EAJRS : European Association of Japanese Resource Specialists）第26回年次大会参加報告",
+      "doi": "10.20722/jcul.1455",
+      "year": 2017,
+      "venue": "大学図書館研究",
+      "type": "論文",
+      "authors": [
+        {
+          "university": "長崎大学",
+          "name": "後藤 史彦",
+          "affiliation": "長崎大学学術情報部学術情報管理課"
+        },
+        {
+          "university": "鹿児島大学",
+          "name": "西薗 由依",
+          "affiliation": "鹿児島大学学術情報部情報サービス課"
+        }
+      ],
+      "citations": null,
+      "source": "https://www.jstage.jst.go.jp/article/jcul/106/0/106_1455/_article/-char/ja"
     }
   ]
 }
