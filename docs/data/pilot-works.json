@@ -383,6 +383,38 @@
       ],
       "citations": null,
       "source": "https://www.jstage.jst.go.jp/article/jcul/122/0/122_2145/_article/-char/ja"
+    },
+    {
+      "title": "大正大学附属図書館：学びと集いを創造する",
+      "doi": "10.20722/jcul.2189",
+      "year": 2025,
+      "venue": "大学図書館研究",
+      "type": "新館紹介",
+      "authors": [
+        {
+          "university": "大正大学",
+          "name": "古川 真理",
+          "affiliation": "大正大学図書館情報メディア部図書館情報メディア課"
+        }
+      ],
+      "citations": null,
+      "source": "https://www.jstage.jst.go.jp/article/jcul/127/0/127_2189/_article/-char/ja"
+    },
+    {
+      "title": "学術情報流通の逆転",
+      "doi": "10.20722/jcul.1428",
+      "year": 2016,
+      "venue": "大学図書館研究",
+      "type": "小特集記事",
+      "authors": [
+        {
+          "university": "千葉大学",
+          "name": "杉田 茂樹",
+          "affiliation": "千葉大学附属図書館"
+        }
+      ],
+      "citations": null,
+      "source": "https://www.jstage.jst.go.jp/article/jcul/103/0/103_1428/_article/-char/ja"
     }
   ]
 }
