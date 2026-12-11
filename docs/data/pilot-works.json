@@ -149,6 +149,22 @@
         }
       ],
       "citations": null
+    },
+    {
+      "title": "Teamsを活用したレファレンスサービス体制の再構築：立正大学図書館の取り組み",
+      "doi": "10.20722/jcul.2138",
+      "year": 2022,
+      "venue": "大学図書館研究",
+      "type": "小特集記事",
+      "authors": [
+        {
+          "university": "立正大学",
+          "name": "吉水 拓哉",
+          "affiliation": "立正大学図書館品川学術情報課"
+        }
+      ],
+      "citations": null,
+      "source": "https://www.jstage.jst.go.jp/article/jcul/121/0/121_2138/_article/-char/ja/"
     }
   ]
 }
