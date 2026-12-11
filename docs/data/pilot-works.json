@@ -218,6 +218,75 @@
       ],
       "citations": null,
       "source": "https://www.jstage.jst.go.jp/article/jcul/106/0/106_1455/_article/-char/ja"
+    },
+    {
+      "title": "九州大学附属図書館におけるEBSCO FOLIO ERMの運用事例 国内初の導入にあたって",
+      "doi": "10.20722/jcul.2169",
+      "year": 2024,
+      "venue": "大学図書館研究",
+      "type": "論文",
+      "authors": [
+        {
+          "university": "九州大学",
+          "name": "西 真里恵",
+          "affiliation": "九州大学附属図書館筑紫図書館",
+          "orcid": "0009-0003-9626-187X"
+        },
+        {
+          "university": "九州大学",
+          "name": "宮﨑 祐汰",
+          "affiliation": "九州大学附属図書館利用者サービス課",
+          "orcid": "0009-0002-5767-0606"
+        }
+      ],
+      "citations": null,
+      "source": "https://www.jstage.jst.go.jp/article/jcul/126/0/126_2169/_article/-char/ja/"
+    },
+    {
+      "title": "英国・オーストリアの大学における研究データサービス 支援体制・データ公開・教育の観点から",
+      "doi": "10.20722/jcul.2206",
+      "year": 2026,
+      "venue": "大学図書館研究",
+      "type": "論文",
+      "authors": [
+        {
+          "university": "琉球大学",
+          "name": "嘉陽 ちひろ",
+          "affiliation": "琉球大学附属図書館情報サービス課",
+          "orcid": "0009-0009-9992-4839"
+        },
+        {
+          "university": "九州大学",
+          "name": "岡村 菜々子",
+          "affiliation": "九州大学附属図書館医学図書館",
+          "orcid": "0009-0007-0877-6574"
+        },
+        {
+          "university": "九州大学",
+          "name": "宮﨑 祐汰",
+          "affiliation": "九州大学附属図書館利用者サービス課",
+          "orcid": "0009-0002-5767-0606"
+        }
+      ],
+      "citations": null,
+      "source": "https://www.jstage.jst.go.jp/article/jcul/129/0/129_2206/_article/-char/ja/"
+    },
+    {
+      "title": "オープンサイエンス時代の台湾の大学図書館の取組 デジタル化，オープンアクセス，場，人材に関する訪問調査",
+      "doi": "10.20722/jcul.2198",
+      "year": 2025,
+      "venue": "大学図書館研究",
+      "type": "小特集記事",
+      "authors": [
+        {
+          "university": "鳥取大学",
+          "name": "中谷 昇",
+          "affiliation": "鳥取大学附属図書館",
+          "orcid": "0009-0006-4006-0042"
+        }
+      ],
+      "citations": null,
+      "source": "https://www.jstage.jst.go.jp/article/jcul/128/0/128_2198/_article/-char/ja/"
     }
   ]
 }
