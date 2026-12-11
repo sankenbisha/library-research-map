@@ -415,6 +415,35 @@
       ],
       "citations": null,
       "source": "https://www.jstage.jst.go.jp/article/jcul/103/0/103_1428/_article/-char/ja"
+    },
+    {
+      "title": "研究データ管理支援の拡充に向けて：お茶の水女子大学における取り組み",
+      "doi": "10.20722/jcul.2167",
+      "year": 2024,
+      "venue": "大学図書館研究",
+      "type": "論文",
+      "authors": [
+        {
+          "name": "栁原 智美",
+          "orcid": "0000-0002-7063-4645",
+          "university": "お茶の水女子大学",
+          "affiliation": "お茶の水女子大学附属図書館利用支援担当"
+        },
+        {
+          "name": "西村 梨花",
+          "orcid": "0009-0003-2988-0355",
+          "university": "お茶の水女子大学",
+          "affiliation": "お茶の水女子大学附属図書館利用支援担当"
+        },
+        {
+          "name": "片岡 朋子",
+          "orcid": "0000-0002-1212-4081",
+          "university": "お茶の水女子大学",
+          "affiliation": "お茶の水女子大学附属図書館利用支援担当"
+        }
+      ],
+      "citations": null,
+      "source": "https://www.jstage.jst.go.jp/article/jcul/126/0/126_2167/_article/-char/ja/"
     }
   ]
 }
