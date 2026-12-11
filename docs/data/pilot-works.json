@@ -91,10 +91,13 @@
       "authors": [
         {
           "university": "北海道大学",
-          "name": "清重 周太郎"
+          "name": "清重 周太郎",
+          "orcid": "0000-0002-9228-6354",
+          "affiliation": "北海道大学附属図書館研究支援課"
         }
       ],
-      "citations": null
+      "citations": null,
+      "source": "https://www.jstage.jst.go.jp/article/jcul/125/0/125_2162/_article/-char/ja/"
     },
     {
       "title": "大学の理念に則った大学図書館の学内連携：｢学びと探究の共同体｣を支える関西学院大学図書館の取り組み",
@@ -287,6 +290,51 @@
       ],
       "citations": null,
       "source": "https://www.jstage.jst.go.jp/article/jcul/128/0/128_2198/_article/-char/ja/"
+    },
+    {
+      "title": "研究データ公開を支える組織横断的な知識・人材共有基盤 Data Curation Network参加機関への訪問調査等から",
+      "doi": "10.20722/jcul.2218",
+      "year": 2026,
+      "venue": "大学図書館研究",
+      "type": "論文",
+      "authors": [
+        {
+          "name": "大澤 紗都",
+          "university": "九州大学",
+          "affiliation": "九州大学附属図書館eリソース課",
+          "orcid": "0009-0008-0903-5935"
+        },
+        {
+          "name": "兵藤 健志",
+          "university": "九州大学",
+          "affiliation": "九州大学附属図書館eリソース課",
+          "orcid": "0000-0003-3675-1271"
+        },
+        {
+          "name": "新垣 愛里",
+          "university": "琉球大学",
+          "affiliation": "琉球大学附属図書館情報管理課",
+          "orcid": "0009-0005-1218-2782"
+        }
+      ],
+      "citations": null,
+      "source": "https://www.jstage.jst.go.jp/article/jcul/130/0/130_2218/_article/-char/ja/"
+    },
+    {
+      "title": "主題分析からみる『大学図書館研究』の特徴と変遷 創刊号（1972年）から120号（2022年）まで",
+      "doi": "10.20722/jcul.2144",
+      "year": 2022,
+      "venue": "大学図書館研究",
+      "type": "小特集記事",
+      "authors": [
+        {
+          "name": "新見 槙子",
+          "university": "東京学芸大学",
+          "affiliation": "東京学芸大学附属図書館学術情報課"
+        }
+      ],
+      "citations": null,
+      "source": "https://www.jstage.jst.go.jp/article/jcul/122/0/122_2144/_article/-char/ja"
     }
   ]
 }
