@@ -351,6 +351,38 @@
       ],
       "citations": null,
       "source": "https://www.jstage.jst.go.jp/article/jcul/121/0/121_2137/_article/-char/ja"
+    },
+    {
+      "title": "『大学図書館研究』完全オープンアクセス化までの道のり",
+      "doi": "10.20722/jcul.2145",
+      "year": 2022,
+      "venue": "大学図書館研究",
+      "type": "小特集記事",
+      "authors": [
+        {
+          "university": "千葉大学",
+          "name": "鈴木 宏子",
+          "affiliation": "千葉大学附属図書館利用支援企画課"
+        },
+        {
+          "university": "京都大学",
+          "name": "杉田 茂樹",
+          "affiliation": "京都大学附属図書館",
+          "orcid": "0000-0003-0573-6693"
+        },
+        {
+          "university": "東京大学",
+          "name": "石川 一樹",
+          "affiliation": "東京大学附属図書館総務課"
+        },
+        {
+          "university": "一橋大学",
+          "name": "山本 順也",
+          "affiliation": "一橋大学学術・図書部学術情報課"
+        }
+      ],
+      "citations": null,
+      "source": "https://www.jstage.jst.go.jp/article/jcul/122/0/122_2145/_article/-char/ja"
     }
   ]
 }
