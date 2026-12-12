@@ -17,8 +17,5 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s tests
       - run: python collect_ndl_weekly.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: filtered-ndl-weekly
-          path: weekly-result.json
-          retention-days: 7
+      - name: Keep trial outputs on ephemeral runner only
+        run: echo 'No collection outputs uploaded.' >> "$GITHUB_STEP_SUMMARY"
