@@ -460,6 +460,49 @@
       ],
       "citations": null,
       "source": "https://www.jstage.jst.go.jp/article/jcul/130/0/130_2211/_article/-char/ja/"
+    },
+    {
+      "title": "国立教員養成系大学におけるデジタル教科書をめぐる現状と課題：令和5年度のスナップショットとして",
+      "doi": "10.20722/jcul.2157",
+      "year": 2023,
+      "venue": "大学図書館研究",
+      "type": "論文",
+      "authors": [
+        {
+          "university": "大阪教育大学",
+          "name": "井上 敏宏",
+          "affiliation": "大阪教育大学附属図書館学術情報課"
+        },
+        {
+          "university": "東京学芸大学",
+          "name": "高橋 菜奈子",
+          "affiliation": "東京学芸大学学術情報課／情報基盤課",
+          "orcid": "0000-0002-4960-330X"
+        }
+      ],
+      "citations": null,
+      "source": "https://www.jstage.jst.go.jp/article/jcul/124/0/124_2157/_article/-char/ja/"
+    },
+    {
+      "title": "マルチメディア・ライブラリー・システムへの取り組み：長岡技術科学大学附属図書館",
+      "doi": "10.20722/jcul.993",
+      "year": 1997,
+      "venue": "大学図書館研究",
+      "type": "論文",
+      "authors": [
+        {
+          "university": "長岡技術科学大学",
+          "name": "西脇 紀子",
+          "affiliation": "長岡技術科学大学附属図書館"
+        },
+        {
+          "university": "長岡技術科学大学",
+          "name": "島影 昭児",
+          "affiliation": "長岡技術科学大学附属図書館"
+        }
+      ],
+      "citations": null,
+      "source": "https://www.jstage.jst.go.jp/article/jcul/51/0/51_993/_article/-char/ja"
     }
   ]
 }
