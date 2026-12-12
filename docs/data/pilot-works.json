@@ -444,6 +444,22 @@
       ],
       "citations": null,
       "source": "https://www.jstage.jst.go.jp/article/jcul/126/0/126_2167/_article/-char/ja/"
+    },
+    {
+      "title": "生成AIを用いたバイブコーディングは大学図書館業務の改善に寄与するか：エンドユーザーコンピューティングにおける技術的負債と検証能力の課題",
+      "doi": "10.20722/jcul.2211",
+      "year": 2026,
+      "venue": "大学図書館研究",
+      "type": "小特集記事",
+      "authors": [
+        {
+          "university": "三重大学",
+          "name": "花原 稔",
+          "affiliation": "三重大学附属図書館図書館チーム"
+        }
+      ],
+      "citations": null,
+      "source": "https://www.jstage.jst.go.jp/article/jcul/130/0/130_2211/_article/-char/ja/"
     }
   ]
 }
