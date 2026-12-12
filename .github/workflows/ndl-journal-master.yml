@@ -13,8 +13,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python collect_ndl_journal_master.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: journal-master
-          path: journal-master.json
-          retention-days: 7
+      - name: Keep trial outputs on ephemeral runner only
+        run: echo 'No collection outputs uploaded.' >> "$GITHUB_STEP_SUMMARY"
