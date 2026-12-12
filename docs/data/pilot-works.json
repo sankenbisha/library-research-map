@@ -503,6 +503,88 @@
       ],
       "citations": null,
       "source": "https://www.jstage.jst.go.jp/article/jcul/51/0/51_993/_article/-char/ja"
+    },
+    {
+      "title": "デジタルアーカイブの教育利活用を目指して：東京学芸大学附属図書館における「みんなで翻刻」連携と「学校教材発掘プロジェクト」の試み",
+      "doi": "10.20722/jcul.2136",
+      "year": 2022,
+      "venue": "大学図書館研究",
+      "type": "論文",
+      "authors": [
+        {
+          "name": "瀬川 結美",
+          "university": "東京学芸大学",
+          "affiliation": "東京学芸大学附属図書館学術情報課",
+          "orcid": "0000-0001-8136-3783"
+        },
+        {
+          "name": "木越 みち",
+          "university": "東京学芸大学",
+          "affiliation": "東京学芸大学附属図書館学術情報課"
+        },
+        {
+          "name": "高井 力",
+          "university": "東京学芸大学",
+          "affiliation": "東京学芸大学附属図書館学術情報課"
+        },
+        {
+          "name": "竹村 寛子",
+          "university": "東京学芸大学",
+          "affiliation": "東京学芸大学附属図書館学術情報課"
+        },
+        {
+          "name": "横山 美咲",
+          "university": "東京学芸大学",
+          "affiliation": "東京学芸大学附属図書館学術情報課"
+        },
+        {
+          "name": "高橋 菜奈子",
+          "university": "東京学芸大学",
+          "affiliation": "東京学芸大学附属図書館学術情報課",
+          "orcid": "0000-0002-4960-330X"
+        }
+      ],
+      "citations": null,
+      "source": "https://www.jstage.jst.go.jp/article/jcul/121/0/121_2136/_article/-char/ja"
+    },
+    {
+      "title": "「大学の学びのサイクル」を意識した情報リテラシー教育：東京学芸大学附属図書館の実践",
+      "doi": "10.20722/jcul.2168",
+      "year": 2024,
+      "venue": "大学図書館研究",
+      "type": "論文",
+      "authors": [
+        {
+          "name": "真家 美咲",
+          "university": "東京学芸大学",
+          "affiliation": "東京学芸大学附属図書館学術情報課"
+        },
+        {
+          "name": "新見 槙子",
+          "university": "東京学芸大学",
+          "affiliation": "東京学芸大学附属図書館学術情報課"
+        },
+        {
+          "name": "南雲 修司",
+          "university": "東京学芸大学",
+          "affiliation": "東京学芸大学附属図書館学術情報課",
+          "orcid": "0000-0001-5308-9967"
+        },
+        {
+          "name": "瀨川 結美",
+          "university": "東京学芸大学",
+          "affiliation": "東京学芸大学附属図書館学術情報課",
+          "orcid": "0000-0001-8136-3783"
+        },
+        {
+          "name": "高橋 菜奈子",
+          "university": "東京学芸大学",
+          "affiliation": "東京学芸大学附属図書館学術情報課",
+          "orcid": "0000-0002-4960-330X"
+        }
+      ],
+      "citations": null,
+      "source": "https://www.jstage.jst.go.jp/article/jcul/126/0/126_2168/_article/-char/ja"
     }
   ]
 }
