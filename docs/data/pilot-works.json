@@ -585,6 +585,53 @@
       ],
       "citations": null,
       "source": "https://www.jstage.jst.go.jp/article/jcul/126/0/126_2168/_article/-char/ja"
+    },
+    {
+      "title": "機関リポジトリへの論文及び根拠データ掲載に関する実態調査報告",
+      "doi": "10.2964/jsik_2024_008",
+      "year": 2024,
+      "venue": "情報知識学会誌",
+      "type": "調査報告",
+      "authors": [
+        {
+          "university": "神戸大学",
+          "name": "有馬 良一",
+          "affiliation": "神戸大学附属図書館"
+        },
+        {
+          "university": "信州大学",
+          "name": "岩井 雅史",
+          "affiliation": "信州大学附属図書館"
+        },
+        {
+          "university": "北海道大学",
+          "name": "三上 絢子",
+          "affiliation": "北海道大学附属図書館"
+        },
+        {
+          "university": "琉球大学",
+          "name": "結城 憲司",
+          "affiliation": "琉球大学附属図書館"
+        }
+      ],
+      "citations": null,
+      "source": "https://www.jstage.jst.go.jp/article/jsik/34/2/34_2024_008/_article/-char/ja/"
+    },
+    {
+      "title": "箕面市立船場図書館：大阪大学外国学図書館との一体的運営による新しい図書館",
+      "doi": "10.20722/jcul.2163",
+      "year": 2024,
+      "venue": "大学図書館研究",
+      "type": "新館紹介",
+      "authors": [
+        {
+          "university": "大阪大学",
+          "name": "徳永 智子",
+          "affiliation": "大阪大学附属図書館箕面図書館課"
+        }
+      ],
+      "citations": null,
+      "source": "https://www.jstage.jst.go.jp/article/jcul/125/0/125_2163/_article/-char/ja"
     }
   ]
 }
