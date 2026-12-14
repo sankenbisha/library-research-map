@@ -80,7 +80,10 @@
           "name": "棚橋 是之"
         }
       ],
-      "citations": null
+      "citations": null,
+      "volume": 127,
+      "article_id": "2190",
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jcul/127/0/127_2190/_article/-char/ja"
     },
     {
       "title": "セグメンテーションeポートフォリオと部署アセスメント構想：北海道大学附属図書館活動の分析を例に",
@@ -97,7 +100,10 @@
         }
       ],
       "citations": null,
-      "source": "https://www.jstage.jst.go.jp/article/jcul/125/0/125_2162/_article/-char/ja/"
+      "source": "https://www.jstage.jst.go.jp/article/jcul/125/0/125_2162/_article/-char/ja/",
+      "volume": 125,
+      "article_id": "2162",
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jcul/125/0/125_2162/_article/-char/ja"
     },
     {
       "title": "大学の理念に則った大学図書館の学内連携：｢学びと探究の共同体｣を支える関西学院大学図書館の取り組み",
@@ -111,7 +117,10 @@
           "name": "魚住 英子"
         }
       ],
-      "citations": null
+      "citations": null,
+      "volume": 127,
+      "article_id": "2188",
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jcul/127/0/127_2188/_article/-char/ja"
     },
     {
       "title": "通信制大学の特徴を活かした遠隔図書館サービスのあり方：放送大学附属図書館の取組",
@@ -398,7 +407,10 @@
         }
       ],
       "citations": null,
-      "source": "https://www.jstage.jst.go.jp/article/jcul/127/0/127_2189/_article/-char/ja"
+      "source": "https://www.jstage.jst.go.jp/article/jcul/127/0/127_2189/_article/-char/ja",
+      "volume": 127,
+      "article_id": "2189",
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jcul/127/0/127_2189/_article/-char/ja"
     },
     {
       "title": "学術情報流通の逆転",
