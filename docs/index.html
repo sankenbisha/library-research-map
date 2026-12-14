@@ -23,7 +23,7 @@ function renderGroups(){
  const stats=g=>{const ws=[...g.works.values()],known=ws.filter(w=>Number.isFinite(w.citations));return {n:ws.length,c:known.length?known.reduce((s,w)=>s+w.citations,0):null,k:known.length,y:Math.max(...ws.map(w=>w.year))}};
  const ordered=m=>[...m.values()].sort((a,b)=>{const x=stats(a),y=stats(b);return (sort==='count'?y.n-x.n:sort==='cite'?(y.c??-1)-(x.c??-1):sort==='year'?y.y-x.y:0)||a.name.localeCompare(b.name,'ja')});
  const summary=g=>{const t=stats(g);return esc(g.name)+' · '+t.n+'件 · 被引用 '+(t.c??'未確認')+'（確認 '+t.k+'/'+t.n+'）'};
- const works=g=>'<ul>'+[...g.works.values()].sort((a,b)=>sort==='cite'?(b.citations??-1)-(a.citations??-1):sort==='name'?a.title.localeCompare(b.title,'ja'):b.year-a.year).map(w=>'<li><a href="https://doi.org/'+encodeURI(w.doi)+'">'+esc(w.title)+'</a> <small>('+esc(w.year)+') · 被引用 '+esc(w.citations??'未確認')+'</small></li>').join('')+'</ul>';
+ const works=g=>'<ul>'+[...g.works.values()].sort((a,b)=>sort==='cite'?(b.citations??-1)-(a.citations??-1):sort==='name'?a.title.localeCompare(b.title,'ja'):b.year-a.year).map(w=>'<li><a href="https://doi.org/'+encodeURI(w.doi)+'">'+esc(w.title)+'</a> <small>('+esc(w.year)+') · '+esc(w.venue||'発表媒体未確認')+(w.volume?' '+esc(w.volume)+'巻':'')+(w.issue?' '+esc(w.issue)+'号':'')+(w.pages?' '+esc(w.pages):'')+' · 被引用 '+esc(w.citations??'未確認')+'</small></li>').join('')+'</ul>';
  $('groupRows').innerHTML=ordered(groups).map(g=>'<details class="group"><summary>'+summary(g)+'</summary>'+ordered(g.children).map(c=>'<details><summary>'+summary(c)+'</summary>'+works(c)+'</details>').join('')+'</details>').join('')||'該当なし';
 }
 for(const id of ['groupMode','groupSort'])$(id).addEventListener('change',renderGroups);
