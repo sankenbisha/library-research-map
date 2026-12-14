@@ -14,7 +14,11 @@
           "name": "田中 幸恵"
         }
       ],
-      "citations": null
+      "citations": null,
+      "volume": 74,
+      "issue": 10,
+      "pages": "429-434",
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jkg/74/10/74_429/_article/-char/ja"
     },
     {
       "title": "《事例２》公共図書館と大学図書館の一体的運営～箕面市立船場図書館／大阪大学外国学図書館の事例報告～",
@@ -28,7 +32,11 @@
           "name": "檜原 啓一"
         }
       ],
-      "citations": null
+      "citations": null,
+      "volume": 77,
+      "issue": 6,
+      "pages": "304-309",
+      "bibliographic_evidence": "https://ndlsearch.ndl.go.jp/books/R000000016-I2015300138"
     },
     {
       "title": "転換契約への移行と大学図書館コンソーシアム連合（JUSTICE）のオープンアクセスに関する取り組み",
@@ -50,7 +58,11 @@
           "name": "野中 真美"
         }
       ],
-      "citations": null
+      "citations": null,
+      "volume": 73,
+      "issue": 8,
+      "pages": "318-323",
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jkg/73/8/73_318/_article/-char/ja"
     },
     {
       "title": "新潟大学附属図書館における学内外連携について",
@@ -208,7 +220,11 @@
         }
       ],
       "citations": null,
-      "source": "https://www.jstage.jst.go.jp/article/johokanri/60/2/60_110/_html/-char/ja"
+      "source": "https://www.jstage.jst.go.jp/article/johokanri/60/2/60_110/_html/-char/ja",
+      "volume": 60,
+      "issue": 2,
+      "pages": "110-118",
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/johokanri/60/2/60_110/_article/-char/ja"
     },
     {
       "title": "日本資料専門家欧州協会（EAJRS : European Association of Japanese Resource Specialists）第26回年次大会参加報告",
