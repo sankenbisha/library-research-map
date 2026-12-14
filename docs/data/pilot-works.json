@@ -213,7 +213,13 @@
         }
       ],
       "citations": null,
-      "source": "https://www.jstage.jst.go.jp/article/jcul/90/0/90_28/_article/-char/ja"
+      "source": "https://www.jstage.jst.go.jp/article/jcul/90/0/90_28/_article/-char/ja",
+      "volume": 90,
+      "pages": "24-34",
+      "ndl_id": "11031926",
+      "cinii_crid": "1390282679255083136",
+      "identifier_evidence": "https://cir.nii.ac.jp/crid/1390282679255083136",
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jcul/90/0/90_28/_article/-char/ja"
     },
     {
       "title": "埼玉医科大学における図書館システム更改の事例報告",
@@ -569,7 +575,10 @@
         }
       ],
       "citations": null,
-      "source": "https://www.jstage.jst.go.jp/article/jcul/51/0/51_993/_article/-char/ja"
+      "source": "https://www.jstage.jst.go.jp/article/jcul/51/0/51_993/_article/-char/ja",
+      "volume": 51,
+      "pages": "40-53",
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jcul/51/0/51_993/_article/-char/ja"
     },
     {
       "title": "デジタルアーカイブの教育利活用を目指して：東京学芸大学附属図書館における「みんなで翻刻」連携と「学校教材発掘プロジェクト」の試み",
@@ -687,8 +696,15 @@
           "affiliation": "琉球大学附属図書館"
         }
       ],
-      "citations": null,
-      "source": "https://www.jstage.jst.go.jp/article/jsik/34/2/34_2024_008/_article/-char/ja/"
+      "citations": 1,
+      "source": "https://www.jstage.jst.go.jp/article/jsik/34/2/34_2024_008/_article/-char/ja/",
+      "volume": 34,
+      "issue": 2,
+      "pages": "127-134",
+      "openalex_id": "W4400865513",
+      "citation_source": "https://openalex.org/works/W4400865513",
+      "citation_observed_date": "2026-12-15",
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jsik/34/2/34_2024_008/_article/-char/ja/"
     },
     {
       "title": "箕面市立船場図書館：大阪大学外国学図書館との一体的運営による新しい図書館",
