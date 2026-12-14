@@ -150,7 +150,10 @@
           "name": "林 由美子"
         }
       ],
-      "citations": null
+      "citations": null,
+      "volume": 130,
+      "article_id": "2215",
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/browse/jcul/list/-char/ja"
     },
     {
       "title": "自動書庫解体後の資料整理：九州大学筑紫図書館の場合",
@@ -172,7 +175,10 @@
           "name": "河上 章彦"
         }
       ],
-      "citations": null
+      "citations": null,
+      "volume": 129,
+      "article_id": "2205",
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/browse/jcul/129/0/_contents/-char/ja"
     },
     {
       "title": "Teamsを活用したレファレンスサービス体制の再構築：立正大学図書館の取り組み",
@@ -188,7 +194,10 @@
         }
       ],
       "citations": null,
-      "source": "https://www.jstage.jst.go.jp/article/jcul/121/0/121_2138/_article/-char/ja/"
+      "source": "https://www.jstage.jst.go.jp/article/jcul/121/0/121_2138/_article/-char/ja/",
+      "volume": 121,
+      "article_id": "2138",
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/browse/jcul/121/0/_contents/-char/ja"
     },
     {
       "title": "私立大学における機関リポジトリの構築と運用",
@@ -268,7 +277,10 @@
         }
       ],
       "citations": null,
-      "source": "https://www.jstage.jst.go.jp/article/jcul/126/0/126_2169/_article/-char/ja/"
+      "source": "https://www.jstage.jst.go.jp/article/jcul/126/0/126_2169/_article/-char/ja/",
+      "volume": 126,
+      "article_id": "2169",
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jcul/126/0/126_2169/_article/-char/ja/"
     },
     {
       "title": "英国・オーストリアの大学における研究データサービス 支援体制・データ公開・教育の観点から",
@@ -297,7 +309,10 @@
         }
       ],
       "citations": null,
-      "source": "https://www.jstage.jst.go.jp/article/jcul/129/0/129_2206/_article/-char/ja/"
+      "source": "https://www.jstage.jst.go.jp/article/jcul/129/0/129_2206/_article/-char/ja/",
+      "volume": 129,
+      "article_id": "2206",
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/browse/jcul/129/0/_contents/-char/ja"
     },
     {
       "title": "オープンサイエンス時代の台湾の大学図書館の取組 デジタル化，オープンアクセス，場，人材に関する訪問調査",
@@ -343,7 +358,10 @@
         }
       ],
       "citations": null,
-      "source": "https://www.jstage.jst.go.jp/article/jcul/130/0/130_2218/_article/-char/ja/"
+      "source": "https://www.jstage.jst.go.jp/article/jcul/130/0/130_2218/_article/-char/ja/",
+      "volume": 130,
+      "article_id": "2218",
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/browse/jcul/list/-char/ja"
     },
     {
       "title": "主題分析からみる『大学図書館研究』の特徴と変遷 創刊号（1972年）から120号（2022年）まで",
@@ -487,7 +505,10 @@
         }
       ],
       "citations": null,
-      "source": "https://www.jstage.jst.go.jp/article/jcul/130/0/130_2211/_article/-char/ja/"
+      "source": "https://www.jstage.jst.go.jp/article/jcul/130/0/130_2211/_article/-char/ja/",
+      "volume": 130,
+      "article_id": "2211",
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/browse/jcul/list/-char/ja"
     },
     {
       "title": "国立教員養成系大学におけるデジタル教科書をめぐる現状と課題：令和5年度のスナップショットとして",
@@ -573,7 +594,10 @@
         }
       ],
       "citations": null,
-      "source": "https://www.jstage.jst.go.jp/article/jcul/121/0/121_2136/_article/-char/ja"
+      "source": "https://www.jstage.jst.go.jp/article/jcul/121/0/121_2136/_article/-char/ja",
+      "volume": 121,
+      "article_id": "2136",
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/browse/jcul/121/0/_contents/-char/ja"
     },
     {
       "title": "「大学の学びのサイクル」を意識した情報リテラシー教育：東京学芸大学附属図書館の実践",
@@ -685,7 +709,10 @@
         }
       ],
       "citations": null,
-      "source_url": "https://doi.org/10.20722/jcul.2204"
+      "source_url": "https://doi.org/10.20722/jcul.2204",
+      "volume": 129,
+      "article_id": "2204",
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/browse/jcul/129/0/_contents/-char/ja"
     },
     {
       "title": "学習院大学図書館：教育・研究を支える「目白の‹知›の杜」",
