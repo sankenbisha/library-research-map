@@ -867,6 +867,61 @@
       ],
       "citations": null,
       "source": "https://www.jstage.jst.go.jp/article/jcul/122/0/122_2143/_pdf/-char/ja"
+    },
+    {
+      "title": "「AIが解説！新潟大学の研究」：AIによる機関リポジトリコンテンツの活用",
+      "doi": "10.20722/jcul.2214",
+      "year": 2026,
+      "venue": "大学図書館研究",
+      "type": "小特集",
+      "volume": 130,
+      "article_id": "2214",
+      "authors": [
+        {
+          "name": "藤原 幸生",
+          "university": "新潟大学",
+          "affiliation": "学術情報部学術情報管理課",
+          "evidence_url": "https://www.jstage.jst.go.jp/article/jcul/130/0/130_2214/_article/-char/ja",
+          "orcid": "0009-0008-2705-4857"
+        },
+        {
+          "name": "平田 完",
+          "university": "筑波大学",
+          "affiliation": "学術情報部情報企画課",
+          "evidence_url": "https://www.jstage.jst.go.jp/article/jcul/130/0/130_2214/_article/-char/ja"
+        },
+        {
+          "name": "山城 光生",
+          "university": "新潟大学",
+          "affiliation": "学術情報部学術情報サービス課",
+          "evidence_url": "https://www.jstage.jst.go.jp/article/jcul/130/0/130_2214/_article/-char/ja"
+        },
+        {
+          "name": "磯部 太一",
+          "university": "新潟大学",
+          "affiliation": "学術情報部学術情報管理課",
+          "evidence_url": "https://www.jstage.jst.go.jp/article/jcul/130/0/130_2214/_article/-char/ja"
+        },
+        {
+          "name": "高橋 菜奈子",
+          "university": "新潟大学",
+          "affiliation": "学術情報部",
+          "evidence_url": "https://www.jstage.jst.go.jp/article/jcul/130/0/130_2214/_article/-char/ja",
+          "orcid": "0000-0002-4960-330X"
+        }
+      ],
+      "citations": null,
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jcul/130/0/130_2214/_article/-char/ja",
+      "all_author_names": [
+        "藤原 幸生",
+        "齋藤 裕",
+        "飯田 佑輔",
+        "小林 二朗",
+        "平田 完",
+        "山城 光生",
+        "磯部 太一",
+        "高橋 菜奈子"
+      ]
     }
   ]
 }
