@@ -658,6 +658,42 @@
       ],
       "citations": null,
       "source_url": "https://doi.org/10.20722/jcul.2204"
+    },
+    {
+      "title": "学習院大学図書館：教育・研究を支える「目白の‹知›の杜」",
+      "doi": "10.20722/jcul.2202",
+      "year": 2026,
+      "venue": "大学図書館研究",
+      "type": "新館紹介",
+      "authors": [
+        {
+          "name": "岸 利幸",
+          "university": "学習院大学",
+          "affiliation": "学習院大学図書館情報サービス課"
+        }
+      ],
+      "citations": null,
+      "source": "https://www.jstage.jst.go.jp/article/jcul/129/0/129_2202/_article/-char/ja",
+      "volume": 129,
+      "article_id": "2202"
+    },
+    {
+      "title": "青山学院大学図書館本館：利用者とともに進化する図書館",
+      "doi": "10.20722/jcul.2203",
+      "year": 2026,
+      "venue": "大学図書館研究",
+      "type": "新館紹介",
+      "authors": [
+        {
+          "name": "澤井 利恵子",
+          "university": "青山学院大学",
+          "affiliation": "青山学院大学学術情報部"
+        }
+      ],
+      "citations": null,
+      "source": "https://www.jstage.jst.go.jp/article/jcul/129/0/129_2203/_article/-char/ja",
+      "volume": 129,
+      "article_id": "2203"
     }
   ]
 }
