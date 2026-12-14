@@ -694,6 +694,26 @@
       "source": "https://www.jstage.jst.go.jp/article/jcul/129/0/129_2203/_article/-char/ja",
       "volume": 129,
       "article_id": "2203"
+    },
+    {
+      "title": "自動書庫という選択：東京大学総合図書館を例に",
+      "doi": "10.20722/jcul.2209",
+      "year": 2026,
+      "venue": "大学図書館研究",
+      "type": "小特集",
+      "authors": [
+        {
+          "name": "田崎 淳子",
+          "university": "東京大学",
+          "affiliation": "東京大学附属図書館情報サービス課",
+          "affiliation_evidence": "https://www.jstage.jst.go.jp/article/jcul/129/0/129_2209/_article/-char/ja",
+          "affiliation_date": "2026-03-31"
+        }
+      ],
+      "citations": null,
+      "source": "https://www.jstage.jst.go.jp/article/jcul/129/0/129_2209/_article/-char/ja",
+      "volume": 129,
+      "article_id": "2209"
     }
   ]
 }
