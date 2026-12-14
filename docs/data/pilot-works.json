@@ -714,6 +714,43 @@
       "source": "https://www.jstage.jst.go.jp/article/jcul/129/0/129_2209/_article/-char/ja",
       "volume": 129,
       "article_id": "2209"
+    },
+    {
+      "title": "大学院生向け英語ライティング支援の取り組み：対話から学ぶ「場」がもたらす効果",
+      "doi": "10.20722/jcul.2177",
+      "year": 2025,
+      "venue": "大学図書館研究",
+      "type": "論文",
+      "volume": 127,
+      "article_id": "2177",
+      "authors": [
+        {
+          "name": "髙木 晃子",
+          "university": "千葉大学",
+          "affiliation": "千葉大学附属図書館利用支援企画課",
+          "orcid": "0009-0001-5050-7286",
+          "affiliation_evidence": "https://www.jstage.jst.go.jp/article/jcul/127/0/127_2177/_article/-char/ja",
+          "affiliation_date": "2025-03-31"
+        },
+        {
+          "name": "池尻 亮子",
+          "university": "千葉大学",
+          "affiliation": "千葉大学附属図書館利用支援企画課",
+          "orcid": "0009-0001-0586-6693",
+          "affiliation_evidence": "https://www.jstage.jst.go.jp/article/jcul/127/0/127_2177/_article/-char/ja",
+          "affiliation_date": "2025-03-31"
+        },
+        {
+          "name": "大園 岳雄",
+          "university": "鳥取大学",
+          "affiliation": "鳥取大学研究推進部図書館情報課",
+          "orcid": "0009-0008-9596-3921",
+          "affiliation_evidence": "https://www.jstage.jst.go.jp/article/jcul/127/0/127_2177/_article/-char/ja",
+          "affiliation_date": "2025-03-31"
+        }
+      ],
+      "citations": null,
+      "source": "https://www.jstage.jst.go.jp/article/jcul/127/0/127_2177/_article/-char/ja"
     }
   ]
 }
