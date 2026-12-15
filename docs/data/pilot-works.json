@@ -1078,6 +1078,28 @@
       ],
       "citations": null,
       "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jcul/112/0/112_2035/_article/-char/ja"
+    },
+    {
+      "title": "大学図書館における情報リテラシー教育のアウトカム・アセスメント手法",
+      "doi": "10.20722/jcul.1458",
+      "year": 2017,
+      "volume": 105,
+      "venue": "大学図書館研究",
+      "type": "論文",
+      "authors": [
+        {
+          "name": "矢野 恵子",
+          "university": "明治大学",
+          "affiliation": "明治大学学術・社会連携部和泉図書館事務室",
+          "role_evidence": "https://www.jstage.jst.go.jp/article/jcul/105/0/105_1458/_article/-char/ja"
+        }
+      ],
+      "all_author_names": [
+        "矢野 恵子"
+      ],
+      "citations": null,
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jcul/105/0/105_1458/_article/-char/ja",
+      "pages": "42-49"
     }
   ]
 }
