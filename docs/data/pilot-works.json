@@ -1373,6 +1373,44 @@
       "citations": null,
       "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jcul/101/0/101_246/_article/-char/ja",
       "affiliation_evidence_type": "same_publication"
+    },
+    {
+      "doi": "10.18919/jkg.65.9_379",
+      "title": "PDAで変わる選書の未来 : 千葉大学・お茶の水女子大学・横浜国立大学三大学連携プロジェクトの取組み",
+      "year": 2015,
+      "volume": 65,
+      "issue": 9,
+      "venue": "情報の科学と技術",
+      "pages": "379-385",
+      "type": "記事",
+      "authors": [
+        {
+          "name": "立石 亜紀子",
+          "university": "横浜国立大学",
+          "affiliation": "横浜国立大学図書館・情報部図書館情報課",
+          "role_evidence": "https://www.jstage.jst.go.jp/article/jkg/65/9/65_KJ00010016790/_article/-char/ja"
+        },
+        {
+          "name": "餌取 直子",
+          "university": "お茶の水女子大学",
+          "affiliation": "お茶の水女子大学図書・情報課",
+          "role_evidence": "https://www.jstage.jst.go.jp/article/jkg/65/9/65_KJ00010016790/_article/-char/ja"
+        },
+        {
+          "name": "庄司 三千子",
+          "university": "千葉大学",
+          "affiliation": "千葉大学附属図書館学術コンテンツ課",
+          "role_evidence": "https://www.jstage.jst.go.jp/article/jkg/65/9/65_KJ00010016790/_article/-char/ja"
+        }
+      ],
+      "all_author_names": [
+        "立石 亜紀子",
+        "餌取 直子",
+        "庄司 三千子"
+      ],
+      "citations": null,
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jkg/65/9/65_KJ00010016790/_article/-char/ja",
+      "affiliation_evidence_type": "same_publication"
     }
   ]
 }
