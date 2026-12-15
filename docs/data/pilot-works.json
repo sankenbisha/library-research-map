@@ -1224,6 +1224,28 @@
       "citations": null,
       "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jcul/92/0/92_48/_article/-char/ja",
       "pages": "48-56"
+    },
+    {
+      "title": "学習支援としての情報リテラシー教育：これまでとこれから",
+      "doi": "10.20722/jcul.213",
+      "year": 2014,
+      "volume": 100,
+      "venue": "大学図書館研究",
+      "type": "記事",
+      "pages": "53-64",
+      "authors": [
+        {
+          "name": "茂出木 理子",
+          "university": "東京外国語大学",
+          "affiliation": "東京外国語大学学術情報課",
+          "role_evidence": "https://www.jstage.jst.go.jp/article/jcul/100/0/100_213/_article/-char/ja"
+        }
+      ],
+      "all_author_names": [
+        "茂出木 理子"
+      ],
+      "citations": null,
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jcul/100/0/100_213/_article/-char/ja"
     }
   ]
 }
