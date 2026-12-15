@@ -988,6 +988,38 @@
       "citations": null,
       "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jcul/85/0/85_1305/_article/-char/ja/",
       "identity_evidence": "https://www.jstage.jst.go.jp/article/johokanri/60/10/60_719/_html/-char/en"
+    },
+    {
+      "title": "VR図書館内の3D書架におけるブラウジング行動：視線データに着目した探索的分析",
+      "doi": "10.20651/jslis.72.1_19",
+      "year": 2026,
+      "venue": "日本図書館情報学会誌",
+      "type": "論文",
+      "volume": 72,
+      "issue": 1,
+      "pages": "19-36",
+      "authors": [
+        {
+          "name": "高橋 菜奈子",
+          "university": "新潟大学",
+          "affiliation": "新潟大学",
+          "role_evidence": "https://jglobal.jst.go.jp/detail?JGLOBAL_ID=201201012424912443"
+        }
+      ],
+      "all_author_names": [
+        "高橋 菜奈子",
+        "藤村 聡",
+        "真家 美咲",
+        "名倉 早都季",
+        "山崎 裕子",
+        "浅石 卓真"
+      ],
+      "citations": null,
+      "ndl_id": "034595766",
+      "cinii_crid": "1390025960459791232",
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jslis/72/1/72_19/_article/-char/ja",
+      "identity_evidence": "https://jglobal.jst.go.jp/detail?JGLOBAL_ID=201201012424912443",
+      "identifier_evidence": "https://cir.nii.ac.jp/crid/1390025960459791232"
     }
   ]
 }
