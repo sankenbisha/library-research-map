@@ -969,6 +969,25 @@
       "all_author_names": [
         "高橋 菜奈子"
       ]
+    },
+    {
+      "title": "機関リポジトリとデジタル・アーカイブの架け橋 一橋大学の福田徳三関連事業の挑戦",
+      "doi": "10.20722/jcul.1305",
+      "year": 2009,
+      "venue": "大学図書館研究",
+      "type": "論文",
+      "volume": 85,
+      "pages": "74-80",
+      "authors": [
+        {
+          "name": "高橋 菜奈子",
+          "university": "一橋大学",
+          "affiliation": "一橋大学附属図書館情報推進課"
+        }
+      ],
+      "citations": null,
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jcul/85/0/85_1305/_article/-char/ja/",
+      "identity_evidence": "https://www.jstage.jst.go.jp/article/johokanri/60/10/60_719/_html/-char/en"
     }
   ]
 }
