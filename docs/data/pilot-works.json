@@ -1246,6 +1246,54 @@
       ],
       "citations": null,
       "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jcul/100/0/100_213/_article/-char/ja"
+    },
+    {
+      "title": "ラーニング・コモンズの可能性 : 魅力ある学習空間へのお茶の水女子大学のチャレンジ",
+      "doi": "10.18919/jkg.58.7_341",
+      "year": 2008,
+      "volume": 58,
+      "issue": 7,
+      "venue": "情報の科学と技術",
+      "type": "記事",
+      "pages": "341-346",
+      "authors": [
+        {
+          "name": "茂出木 理子",
+          "university": "お茶の水女子大学",
+          "affiliation": "国立大学法人お茶の水女子大学図書・情報チーム",
+          "role_evidence": "https://www.jstage.jst.go.jp/article/jkg/58/7/58_KJ00004963196/_article/-char/ja/"
+        }
+      ],
+      "all_author_names": [
+        "茂出木 理子"
+      ],
+      "citations": null,
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jkg/58/7/58_KJ00004963196/_article/-char/ja/",
+      "identity_evidence": "https://www.jstage.jst.go.jp/article/johokanri/56/10/56_712/_html/-char/en"
+    },
+    {
+      "title": "東京大学における新しい情報サービスの戦略と展開 : 利用者が電子図書館に求めるもの",
+      "doi": "10.18919/jkg.52.1_47",
+      "year": 2002,
+      "volume": 52,
+      "issue": 1,
+      "venue": "情報の科学と技術",
+      "type": "記事",
+      "pages": "47-52",
+      "authors": [
+        {
+          "name": "茂出木 理子",
+          "university": "東京大学",
+          "affiliation": "東京大学情報基盤センター",
+          "role_evidence": "https://www.jstage.jst.go.jp/article/jkg/52/1/52_KJ00002310284/_article/-char/ja"
+        }
+      ],
+      "all_author_names": [
+        "茂出木 理子"
+      ],
+      "citations": null,
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jkg/52/1/52_KJ00002310284/_article/-char/ja",
+      "identity_evidence": "https://www.jstage.jst.go.jp/article/johokanri/56/10/56_712/_html/-char/en"
     }
   ]
 }
