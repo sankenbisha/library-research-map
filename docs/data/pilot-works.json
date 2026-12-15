@@ -1020,6 +1020,64 @@
       "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jslis/72/1/72_19/_article/-char/ja",
       "identity_evidence": "https://jglobal.jst.go.jp/detail?JGLOBAL_ID=201201012424912443",
       "identifier_evidence": "https://cir.nii.ac.jp/crid/1390025960459791232"
+    },
+    {
+      "title": "千葉大学・お茶の水女子大学・横浜国立大学三大学図書館間連携の5か年",
+      "doi": "10.20722/jcul.2035",
+      "year": 2019,
+      "venue": "大学図書館研究",
+      "type": "論文",
+      "volume": 112,
+      "article_id": "2035",
+      "authors": [
+        {
+          "name": "高橋 菜奈子",
+          "university": "千葉大学",
+          "affiliation": "千葉大学附属図書館利用支援企画課",
+          "role_evidence": "https://www.jstage.jst.go.jp/article/jcul/112/0/112_2035/_article/-char/ja",
+          "orcid": "0000-0002-4960-330X"
+        },
+        {
+          "name": "庄司 三千子",
+          "university": "千葉大学",
+          "affiliation": "千葉大学附属図書館学術コンテンツ課",
+          "role_evidence": "https://www.jstage.jst.go.jp/article/jcul/112/0/112_2035/_article/-char/ja"
+        },
+        {
+          "name": "山本 淳一",
+          "university": "お茶の水女子大学",
+          "affiliation": "お茶の水女子大学図書・情報課",
+          "role_evidence": "https://www.jstage.jst.go.jp/article/jcul/112/0/112_2035/_article/-char/ja"
+        },
+        {
+          "name": "餌取 直子",
+          "university": "お茶の水女子大学",
+          "affiliation": "お茶の水女子大学図書・情報課",
+          "role_evidence": "https://www.jstage.jst.go.jp/article/jcul/112/0/112_2035/_article/-char/ja"
+        },
+        {
+          "name": "豊田 裕昭",
+          "university": "横浜国立大学",
+          "affiliation": "横浜国立大学研究・学術情報部図書館情報課",
+          "role_evidence": "https://www.jstage.jst.go.jp/article/jcul/112/0/112_2035/_article/-char/ja"
+        },
+        {
+          "name": "立石 亜紀子",
+          "university": "横浜国立大学",
+          "affiliation": "横浜国立大学研究・学術情報部図書館情報課",
+          "role_evidence": "https://www.jstage.jst.go.jp/article/jcul/112/0/112_2035/_article/-char/ja"
+        }
+      ],
+      "all_author_names": [
+        "高橋 菜奈子",
+        "庄司 三千子",
+        "山本 淳一",
+        "餌取 直子",
+        "豊田 裕昭",
+        "立石 亜紀子"
+      ],
+      "citations": null,
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jcul/112/0/112_2035/_article/-char/ja"
     }
   ]
 }
