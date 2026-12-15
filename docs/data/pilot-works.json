@@ -1100,6 +1100,72 @@
       "citations": null,
       "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jcul/105/0/105_1458/_article/-char/ja",
       "pages": "42-49"
+    },
+    {
+      "title": "情報リテラシー教育担当者のためのインストラクショナルデザイン支援ツールLibKIDの開発",
+      "doi": "10.20722/jcul.2186",
+      "year": 2025,
+      "volume": 127,
+      "venue": "大学図書館研究",
+      "type": "論文",
+      "authors": [
+        {
+          "name": "駒崎 知永理",
+          "university": "東京大学",
+          "affiliation": "東京大学法学政治学研究科等図書閲覧チーム",
+          "role_evidence": "https://www.jstage.jst.go.jp/article/jcul/127/0/127_2186/_article/-char/ja"
+        }
+      ],
+      "all_author_names": [
+        "駒崎 知永理"
+      ],
+      "citations": null,
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jcul/127/0/127_2186/_article/-char/ja",
+      "article_id": "2186"
+    },
+    {
+      "title": "法学情報教育における情報リテラシー概念の必要性",
+      "doi": "10.20722/jcul.1205",
+      "year": 2006,
+      "volume": 76,
+      "venue": "大学図書館研究",
+      "type": "論文",
+      "authors": [
+        {
+          "name": "岡田 孝子",
+          "university": "慶應義塾大学",
+          "affiliation": "慶應義塾大学三田メディアセンター南館図書室",
+          "role_evidence": "https://www.jstage.jst.go.jp/article/jcul/76/0/76_1205/_article/-char/ja"
+        }
+      ],
+      "all_author_names": [
+        "岡田 孝子"
+      ],
+      "citations": null,
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jcul/76/0/76_1205/_article/-char/ja",
+      "pages": "62-73"
+    },
+    {
+      "title": "法政大学図書館への“学生の声”分析レポート",
+      "doi": "10.20722/jcul.1315",
+      "year": 2009,
+      "volume": 86,
+      "venue": "大学図書館研究",
+      "type": "論文",
+      "authors": [
+        {
+          "name": "山鹿 砂預子",
+          "university": "法政大学",
+          "affiliation": "法政大学図書館事務部市ヶ谷事務課",
+          "role_evidence": "https://www.jstage.jst.go.jp/article/jcul/86/0/86_1315/_article/-char/ja"
+        }
+      ],
+      "all_author_names": [
+        "山鹿 砂預子"
+      ],
+      "citations": null,
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jcul/86/0/86_1315/_article/-char/ja",
+      "pages": "38-46"
     }
   ]
 }
