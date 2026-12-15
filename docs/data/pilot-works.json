@@ -922,6 +922,53 @@
         "磯部 太一",
         "高橋 菜奈子"
       ]
+    },
+    {
+      "title": "国立大学図書館における組織開発を通じた人材育成事例",
+      "doi": "10.18919/jkg.76.3_122",
+      "year": 2026,
+      "venue": "情報の科学と技術",
+      "type": "特集記事",
+      "volume": 76,
+      "issue": 3,
+      "pages": "122-127",
+      "authors": [
+        {
+          "name": "高橋 菜奈子",
+          "university": "新潟大学",
+          "affiliation": "学術情報部",
+          "orcid": "0000-0002-4960-330X",
+          "evidence_url": "https://www.jstage.jst.go.jp/article/jkg/76/3/76_122/_article/-char/ja"
+        }
+      ],
+      "citations": null,
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jkg/76/3/76_122/_article/-char/ja",
+      "all_author_names": [
+        "高橋 菜奈子"
+      ]
+    },
+    {
+      "title": "小倉百人一首LODのデータモデル設計と構築",
+      "doi": "10.18919/jkg.71.8_376",
+      "year": 2021,
+      "venue": "情報の科学と技術",
+      "type": "事例報告",
+      "volume": 71,
+      "issue": 8,
+      "pages": "376-381",
+      "authors": [
+        {
+          "name": "高橋 菜奈子",
+          "university": "東京学芸大学",
+          "affiliation": "附属図書館（総務部学術情報課）",
+          "evidence_url": "https://www.jstage.jst.go.jp/article/jkg/71/8/71_376/_article/-char/ja"
+        }
+      ],
+      "citations": null,
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jkg/71/8/71_376/_article/-char/ja",
+      "all_author_names": [
+        "高橋 菜奈子"
+      ]
     }
   ]
 }
