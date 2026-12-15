@@ -1166,6 +1166,64 @@
       "citations": null,
       "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jcul/86/0/86_1315/_article/-char/ja",
       "pages": "38-46"
+    },
+    {
+      "title": "大学教養課程の学生に法情報リテラシーを教える",
+      "doi": "10.20722/jcul.1286",
+      "year": 2008,
+      "volume": 83,
+      "venue": "大学図書館研究",
+      "type": "論文",
+      "authors": [
+        {
+          "name": "岡田 孝子",
+          "university": "慶應義塾大学",
+          "affiliation": "慶應義塾大学湘南藤沢メディアセンター",
+          "role_evidence": "https://www.jstage.jst.go.jp/article/jcul/83/0/83_1286/_article/-char/ja"
+        }
+      ],
+      "all_author_names": [
+        "岡田 孝子"
+      ],
+      "citations": null,
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jcul/83/0/83_1286/_article/-char/ja",
+      "pages": "42-53"
+    },
+    {
+      "title": "英国大学図書館におけるインフォメーション・コモンズと情報リテラシー教育",
+      "doi": "10.20722/jcul.48",
+      "year": 2011,
+      "volume": 92,
+      "venue": "大学図書館研究",
+      "type": "記事",
+      "authors": [
+        {
+          "name": "和田 由季",
+          "university": "広島大学",
+          "affiliation": "広島大学社会連携・広報・情報室図書学術情報普及グループ",
+          "role_evidence": "https://www.jstage.jst.go.jp/article/jcul/92/0/92_48/_article/-char/ja"
+        },
+        {
+          "name": "津村 光洋",
+          "university": "鳥取大学",
+          "affiliation": "鳥取大学附属図書館",
+          "role_evidence": "https://www.jstage.jst.go.jp/article/jcul/92/0/92_48/_article/-char/ja"
+        },
+        {
+          "name": "日野 美穂",
+          "university": "広島大学",
+          "affiliation": "広島大学社会連携・広報・情報室図書学術情報普及グループ",
+          "role_evidence": "https://www.jstage.jst.go.jp/article/jcul/92/0/92_48/_article/-char/ja"
+        }
+      ],
+      "all_author_names": [
+        "和田 由季",
+        "津村 光洋",
+        "日野 美穂"
+      ],
+      "citations": null,
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jcul/92/0/92_48/_article/-char/ja",
+      "pages": "48-56"
     }
   ]
 }
