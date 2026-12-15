@@ -1319,6 +1319,60 @@
       "bibliographic_evidence": "https://www.jstage.jst.go.jp/browse/jpla/47/1/_contents/-char/ja",
       "identity_evidence": "https://www.jstage.jst.go.jp/article/jkg/52/1/52_KJ00002310284/_article/-char/ja",
       "affiliation_evidence_type": "contemporaneous_other_publication"
+    },
+    {
+      "doi": "10.18919/jkg.61.12_489",
+      "title": "お茶の水女子大学附属図書館の学生支援 : ラーニング・コモンズとLiSAプログラム",
+      "year": 2011,
+      "volume": 61,
+      "issue": 12,
+      "venue": "情報の科学と技術",
+      "pages": "489-494",
+      "type": "記事",
+      "authors": [
+        {
+          "name": "廣田 未来",
+          "university": "お茶の水女子大学",
+          "affiliation": "お茶の水女子大学図書・情報チーム",
+          "role_evidence": "https://www.jstage.jst.go.jp/article/jkg/61/12/61_KJ00007695684/_article/-char/ja"
+        }
+      ],
+      "all_author_names": [
+        "廣田 未来"
+      ],
+      "citations": null,
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jkg/61/12/61_KJ00007695684/_article/-char/ja",
+      "affiliation_evidence_type": "same_publication"
+    },
+    {
+      "doi": "10.20722/jcul.246",
+      "title": "お茶大図書館発のイノベーション －「お茶の水女子大学E-bookサービス」に見る大学図書館の未来－",
+      "year": 2014,
+      "volume": 101,
+      "venue": "大学図書館研究",
+      "pages": "6-14",
+      "type": "記事",
+      "authors": [
+        {
+          "name": "餌取 直子",
+          "university": "お茶の水女子大学",
+          "affiliation": "お茶の水女子大学図書・情報チーム",
+          "role_evidence": "https://www.jstage.jst.go.jp/article/jcul/101/0/101_246/_article/-char/ja"
+        },
+        {
+          "name": "森 いづみ",
+          "university": "お茶の水女子大学",
+          "affiliation": "お茶の水女子大学図書・情報チーム",
+          "role_evidence": "https://www.jstage.jst.go.jp/article/jcul/101/0/101_246/_article/-char/ja"
+        }
+      ],
+      "all_author_names": [
+        "餌取 直子",
+        "森 いづみ"
+      ],
+      "citations": null,
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jcul/101/0/101_246/_article/-char/ja",
+      "affiliation_evidence_type": "same_publication"
     }
   ]
 }
