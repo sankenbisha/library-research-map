@@ -1,15 +1,18 @@
 name: Private NDL Neon collection
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/ndl-neon.yml']
   workflow_dispatch:
     inputs:
       issn:
         description: ISSN for bounded initial trial
         required: true
-        default: '0386-0507'
+        default: '0913-3801'
       year:
         description: Publication year
         required: true
-        default: '2025'
+        default: '2015'
 permissions:
   contents: read
 concurrency:
@@ -30,8 +33,8 @@ jobs:
       - name: Collect one bounded batch
         env:
           LRM_DATABASE_URL: ${{ secrets.LRM_DATABASE_URL }}
-          QUERY_ISSN: ${{ inputs.issn }}
-          QUERY_YEAR: ${{ inputs.year }}
+          QUERY_ISSN: ${{ inputs.issn || '0913-3801' }}
+          QUERY_YEAR: ${{ inputs.year || '2015' }}
         run: |
           if [ -z "$LRM_DATABASE_URL" ]; then
             echo "Missing LRM_DATABASE_URL secret"
