@@ -36,6 +36,13 @@ def main():
             try:
                 print('Stage: NDL request', flush=True)
                 result = ndl_discover({field:[getattr(a,field)],'scope':[a.scope],'from':[str(a.year)],'to':[str(a.year)],'start':[str(start)]})
+            except ValueError as e:
+                msg = str(e)
+                if msg.startswith('NDL SRU:'):
+                    print('NDL diagnostic:', msg[:300].replace('\n',' '), flush=True)
+                else:
+                    print('NDL validation failed', flush=True)
+                raise
             except urllib.error.HTTPError as e:
                 if e.code == 429:
                     print('Rate limited; stop. Retry-After:',e.headers.get('Retry-After','unspecified'))
