@@ -2,7 +2,7 @@ name: Private NDL Neon collection
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/ndl-neon.yml']
+    paths: ['.github/workflows/ndl-neon.yml', 'collect_ndl_neon.py']
   workflow_dispatch:
     inputs:
       issn:
@@ -22,7 +22,7 @@ jobs:
   collect:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
