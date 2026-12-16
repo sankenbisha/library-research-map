@@ -20,7 +20,9 @@ def main():
     a = p.parse_args()
     field = next(k for k in ('author','issn','keyword','title') if getattr(a,k))
     key = json.dumps([field,getattr(a,field),a.year,a.scope],ensure_ascii=False)
+    print('Stage: database connection', flush=True)
     with psycopg.connect(os.environ['LRM_DATABASE_URL'], connect_timeout=15, sslmode='require') as db:
+        print('Stage: database connected', flush=True)
         with db.cursor() as c:
             c.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s,0))",(key,))
             c.execute("SELECT next_start FROM library_research_map.collection_checkpoints WHERE query_key=%s",(key,))
@@ -32,16 +34,20 @@ def main():
             if start > 1000:
                 raise ValueError('SRU window exhausted; refine query')
             try:
+                print('Stage: NDL request', flush=True)
                 result = ndl_discover({field:[getattr(a,field)],'scope':[a.scope],'from':[str(a.year)],'to':[str(a.year)],'start':[str(start)]})
             except urllib.error.HTTPError as e:
                 if e.code == 429:
                     print('Rate limited; stop. Retry-After:',e.headers.get('Retry-After','unspecified'))
                     raise SystemExit(75) from None
                 raise
+            print('Stage: NDL response parsed', flush=True)
             rows = result['results']
             expected = min(50,1001-start,max(0,result['total']-start+1))
             if len(rows) != expected or any(not r.get('external') or not r.get('title') or not isinstance(r.get('authors'),list) for r in rows):
+                print('Invalid page: expected',expected,'parsed',len(rows), flush=True)
                 raise ValueError('Incomplete page; checkpoint unchanged')
+            print('Stage: database insert', flush=True)
             added = 0
             for r in rows:
                 c.execute("""INSERT INTO library_research_map.ndl_records
