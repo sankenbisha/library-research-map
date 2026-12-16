@@ -30,7 +30,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install 'psycopg[binary]>=3.2,<4'
       - run: python -m py_compile collect_ndl_neon.py
-      - name: Collect one bounded batch
+      - name: Collect next bounded batch and verify persisted state
         env:
           LRM_DATABASE_URL: ${{ secrets.LRM_DATABASE_URL }}
           QUERY_ISSN: ${{ inputs.issn || '0913-3801' }}
@@ -41,3 +41,4 @@ jobs:
             exit 1
           fi
           python collect_ndl_neon.py --issn="$QUERY_ISSN" --year="$QUERY_YEAR" --scope=zassaku
+          python -c 'import os, psycopg; c=psycopg.connect(os.environ["LRM_DATABASE_URL"],connect_timeout=15,sslmode="require"); r=c.execute("SELECT count(*),count(DISTINCT source_id) FROM library_research_map.ndl_records").fetchone(); assert r[0]==r[1]; print("Persisted records:",r[0],"Duplicate source IDs:",r[0]-r[1]); c.close()'
