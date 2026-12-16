@@ -6,9 +6,22 @@ import argparse
 import json
 import os
 import urllib.error
+import time
 import psycopg
 from psycopg.types.json import Jsonb
 from server import ndl_discover
+
+def discover_with_retry(params):
+    for attempt in range(2):
+        try:
+            return ndl_discover(params)
+        except urllib.error.HTTPError:
+            raise
+        except (TimeoutError, urllib.error.URLError) as e:
+            if attempt == 1:
+                raise
+            print('Transient transport failure; retry in 30 seconds:', type(e).__name__, flush=True)
+            time.sleep(30)
 
 def main():
     p = argparse.ArgumentParser()
@@ -35,7 +48,7 @@ def main():
                 raise ValueError('SRU window exhausted; refine query')
             try:
                 print('Stage: NDL request', flush=True)
-                result = ndl_discover({field:[getattr(a,field)],'scope':[a.scope],'from':[str(a.year)],'to':[str(a.year)],'start':[str(start)]})
+                result = discover_with_retry({field:[getattr(a,field)],'scope':[a.scope],'from':[str(a.year)],'to':[str(a.year)],'start':[str(start)]})
             except ValueError as e:
                 msg = str(e)
                 if msg.startswith('NDL SRU:'):
