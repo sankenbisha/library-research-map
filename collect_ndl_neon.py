@@ -1,0 +1,69 @@
+"""One resumable NDL SRU batch into private Neon Postgres.
+Requires psycopg 3 and LRM_DATABASE_URL in the environment.
+Never print credentials, raw records or author candidates.
+"""
+import argparse
+import json
+import os
+import urllib.error
+import psycopg
+from psycopg.types.json import Jsonb
+from server import ndl_discover
+
+def main():
+    p = argparse.ArgumentParser()
+    q = p.add_mutually_exclusive_group(required=True)
+    for field in ('author', 'issn', 'keyword', 'title'):
+        q.add_argument('--'+field)
+    p.add_argument('--year', type=int, required=True)
+    p.add_argument('--scope', choices=['all','zassaku','zassaku-online'], default='all')
+    a = p.parse_args()
+    field = next(k for k in ('author','issn','keyword','title') if getattr(a,k))
+    key = json.dumps([field,getattr(a,field),a.year,a.scope],ensure_ascii=False)
+    with psycopg.connect(os.environ['LRM_DATABASE_URL'], connect_timeout=15, sslmode='require') as db:
+        with db.cursor() as c:
+            c.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s,0))",(key,))
+            c.execute("SELECT next_start FROM library_research_map.collection_checkpoints WHERE query_key=%s",(key,))
+            row = c.fetchone()
+            start = row[0] if row else 1
+            if start == 0:
+                print('Query complete')
+                return
+            if start > 1000:
+                raise ValueError('SRU window exhausted; refine query')
+            try:
+                result = ndl_discover({field:[getattr(a,field)],'scope':[a.scope],'from':[str(a.year)],'to':[str(a.year)],'start':[str(start)]})
+            except urllib.error.HTTPError as e:
+                if e.code == 429:
+                    print('Rate limited; stop. Retry-After:',e.headers.get('Retry-After','unspecified'))
+                    raise SystemExit(75) from None
+                raise
+            rows = result['results']
+            expected = min(50,1001-start,max(0,result['total']-start+1))
+            if len(rows) != expected or any(not r.get('external') or not r.get('title') or not isinstance(r.get('authors'),list) for r in rows):
+                raise ValueError('Incomplete page; checkpoint unchanged')
+            added = 0
+            for r in rows:
+                c.execute("""INSERT INTO library_research_map.ndl_records
+                    (source_id,title,publication_year,doi,venue,metadata)
+                    VALUES (%s,%s,%s,%s,%s,%s)
+                    ON CONFLICT(source_id) DO NOTHING""",
+                    (r['external'],r['title'],r['year'],r['doi'].lower().strip() or None,r['venue'],Jsonb(r)))
+                if c.rowcount:
+                    added += 1
+                    for i,name in enumerate(r['authors'],1):
+                        c.execute("INSERT INTO library_research_map.ndl_authors VALUES (%s,%s,%s)",(r['external'],i,name))
+            nxt = start+len(rows) if start+len(rows)<=result['total'] else 0
+            c.execute("""INSERT INTO library_research_map.collection_checkpoints(query_key,next_start)
+                VALUES (%s,%s) ON CONFLICT(query_key) DO UPDATE SET next_start=excluded.next_start,updated_at=now()""",(key,nxt))
+            c.execute("SELECT count(*) FROM library_research_map.ndl_records")
+            stored = c.fetchone()[0]
+        db.commit()
+    print('Fetched:',len(rows),'Added:',added,'Stored:',stored,'Next:',nxt)
+
+if __name__ == '__main__':
+    try:
+        main()
+    except Exception as e:
+        print('Collection failed:',type(e).__name__)
+        raise SystemExit(1) from None
