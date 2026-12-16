@@ -22,7 +22,7 @@ jobs:
   collect:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -34,11 +34,19 @@ jobs:
         env:
           LRM_DATABASE_URL: ${{ secrets.LRM_DATABASE_URL }}
           QUERY_ISSN: ${{ inputs.issn || '0913-3801' }}
+          EVENT_NAME: ${{ github.event_name }}
           QUERY_YEAR: ${{ inputs.year || '2015' }}
         run: |
           if [ -z "$LRM_DATABASE_URL" ]; then
             echo "Missing LRM_DATABASE_URL secret"
             exit 1
           fi
-          python collect_ndl_neon.py --issn="$QUERY_ISSN" --year="$QUERY_YEAR" --scope=zassaku
+          if [ "$EVENT_NAME" = push ]; then
+            for year in 2016 2017; do
+              python collect_ndl_neon.py --issn=0913-3801 --year="$year" --scope=zassaku
+              sleep 15
+            done
+          else
+            python collect_ndl_neon.py --issn="$QUERY_ISSN" --year="$QUERY_YEAR" --scope=zassaku
+          fi
           python -c 'import os, psycopg; c=psycopg.connect(os.environ["LRM_DATABASE_URL"],connect_timeout=15,sslmode="require"); r=c.execute("SELECT count(*),count(DISTINCT source_id) FROM library_research_map.ndl_records").fetchone(); assert r[0]==r[1]; print("Persisted records:",r[0],"Duplicate source IDs:",r[0]-r[1]); c.close()'
