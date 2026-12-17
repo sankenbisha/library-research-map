@@ -42,10 +42,15 @@ jobs:
             exit 1
           fi
           if [ "$EVENT_NAME" = push ]; then
-            for year in 2016 2017; do
-              python collect_ndl_neon.py --issn=0913-3801 --year="$year" --scope=zassaku
-              sleep 15
+            status=0
+            for year in 2017 2016; do
+              rc=0
+              python collect_ndl_neon.py --issn=0913-3801 --year="$year" --scope=zassaku || rc=$?
+              if [ "$rc" -eq 75 ]; then exit 75; fi
+              if [ "$rc" -ne 0 ]; then status=1; fi
+              sleep 30
             done
+            if [ "$status" -ne 0 ]; then exit "$status"; fi
           else
             python collect_ndl_neon.py --issn="$QUERY_ISSN" --year="$QUERY_YEAR" --scope=zassaku
           fi
