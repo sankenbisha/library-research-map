@@ -22,7 +22,7 @@ jobs:
   collect:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -43,7 +43,7 @@ jobs:
           fi
           if [ "$EVENT_NAME" = push ]; then
             status=0
-            for year in 2017 2016; do
+            for year in 2017 2016 2018; do
               rc=0
               python collect_ndl_neon.py --issn=0913-3801 --year="$year" --scope=zassaku || rc=$?
               if [ "$rc" -eq 75 ]; then exit 75; fi
