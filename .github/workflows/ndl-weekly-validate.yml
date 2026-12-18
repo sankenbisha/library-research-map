@@ -1,68 +1,29 @@
-name: NDL weekly MARCXML bounded validation
+name: NDL weekly MARCXML bounded validation and private import
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/ndl-weekly-validate.yml']
+    paths: ['.github/workflows/ndl-weekly-validate.yml', 'ndl_weekly.py']
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: ndl-weekly-validation
+  group: private-ndl-neon
   cancel-in-progress: false
 jobs:
-  validate:
+  collect:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Validate one official weekly archive without publishing or writing records
-        run: |
-          python - <<'PY'
-          import io, urllib.request, urllib.error, zipfile, xml.etree.ElementTree as ET
-          from collections import Counter
-          url = 'https://www.ndl.go.jp/file/data/sakuin/product/zasshikiji-2026-47.xml.zip'
-          def inspect(data):
-              counts = Counter()
-              ids = set()
-              ns = '{http://www.loc.gov/MARC21/slim}'
-              with zipfile.ZipFile(io.BytesIO(data)) as z:
-                  members = [m for m in z.infolist() if m.filename.lower().endswith('.xml')]
-                  if not members or sum(m.file_size for m in members) > 100_000_000:
-                      raise ValueError('Unexpected archive')
-                  for m in members:
-                      with z.open(m) as f:
-                          for _, rec in ET.iterparse(f, events=('end',)):
-                              if rec.tag != ns+'record':
-                                  continue
-                              counts['records'] += 1
-                              ident = rec.findtext(ns+'controlfield[@tag="001"]', '').strip()
-                              leader = rec.findtext(ns+'leader', '')
-                              if ident:
-                                  counts['duplicate_001'] += ident in ids
-                                  ids.add(ident)
-                              else:
-                                  counts['missing_001'] += 1
-                              counts['deleted'] += len(leader)>5 and leader[5]=='d'
-                              counts['title_245'] += rec.find(ns+'datafield[@tag="245"]') is not None
-                              rec.clear()
-              return counts
-          fixture = io.BytesIO()
-          with zipfile.ZipFile(fixture, 'w') as z:
-              z.writestr('test.xml', '<collection xmlns="http://www.loc.gov/MARC21/slim"><record><leader>00000n</leader><controlfield tag="001">1</controlfield><datafield tag="245"/></record><record><leader>00000d</leader><controlfield tag="001">1</controlfield></record></collection>')
-          t = inspect(fixture.getvalue())
-          assert t['records']==2 and t['duplicate_001']==1 and t['deleted']==1 and t['title_245']==1
-          print('Synthetic validation passed', flush=True)
-          try:
-              with urllib.request.urlopen(url, timeout=45) as response:
-                  data = response.read(5_000_001)
-          except urllib.error.HTTPError as e:
-              print('HTTP status:', e.code, 'Retry-After:', e.headers.get('Retry-After','unspecified'))
-              raise SystemExit(75 if e.code==429 else 1) from None
-          if len(data)>5_000_000:
-              raise ValueError('Download size limit exceeded')
-          counts = inspect(data)
-          print('Archive bytes:', len(data), 'Aggregate counts:', dict(counts))
-          assert counts['records']==6987, 'Official count mismatch'
-          PY
+      - run: python -m py_compile ndl_weekly.py && python ndl_weekly.py
+      - run: python -m pip install 'psycopg[binary]>=3.2,<4'
+      - name: Import bounded weekly archives and reconnect to verify
+        env:
+          LRM_DATABASE_URL: ${{ secrets.LRM_DATABASE_URL }}
+        run: python -u ndl_weekly.py --import-weekly
