@@ -1411,6 +1411,30 @@
       "citations": null,
       "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jkg/65/9/65_KJ00010016790/_article/-char/ja",
       "affiliation_evidence_type": "same_publication"
+    },
+    {
+      "title": "教育に携わる図書館員として活躍するには : これからのリエゾン・ライブラリアン",
+      "doi": "10.18919/jkg.64.6_207",
+      "year": 2014,
+      "venue": "情報の科学と技術",
+      "type": "特集記事",
+      "volume": 64,
+      "issue": 6,
+      "pages": "207-212",
+      "authors": [
+        {
+          "name": "ティムソン ジョウナス",
+          "university": "早稲田大学",
+          "affiliation": "早稲田大学図書館利用者支援課",
+          "role_evidence": "https://www.jstage.jst.go.jp/article/jkg/64/6/64_KJ00009379693/_article/-char/ja"
+        }
+      ],
+      "all_author_names": [
+        "ティムソン ジョウナス"
+      ],
+      "citations": null,
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jkg/64/6/64_KJ00009379693/_article/-char/ja",
+      "affiliation_evidence_type": "same_publication"
     }
   ]
 }
