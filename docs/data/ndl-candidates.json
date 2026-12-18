@@ -100,6 +100,34 @@
           "checked_at": "2026-12-06"
         }
       ]
+    },
+    {
+      "id": "R000000004-I035057926",
+      "title": "早稲田大学図書館における「デジタル人文学支援業務チーム」の立ち上げ",
+      "authors": [
+        "ティムソン ジョウナス"
+      ],
+      "author_list_partial": false,
+      "year": 2026,
+      "issue": "120(11) 通号1236",
+      "pages": "626–627",
+      "doi": null,
+      "venue": "図書館雑誌",
+      "issn": "0385-4000",
+      "source": "国立国会図書館雑誌記事索引",
+      "url": "https://ndlsearch.ndl.go.jp/books/R000000004-I035057926",
+      "checked_at": "2026-12-18",
+      "affiliation_status": "contemporaneous",
+      "citations": null,
+      "author_source": "https://www.jla.or.jp/publications/0385-4000-2026-11/",
+      "affiliation_reference": {
+        "name": "ティムソン ジョウナス",
+        "university": "早稲田大学",
+        "affiliation": "早稲田大学 図書館資料管理課",
+        "evidence_url": "https://www.nii.ac.jp/event/other/libraryfair/2026/",
+        "as_of": "2026-10",
+        "checked_at": "2026-12-18"
+      }
     }
   ]
 }
