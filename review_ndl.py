@@ -25,7 +25,19 @@ SQL = """WITH works AS (
   SELECT b.source_id
   FROM works JOIN library_research_map.ndl_records b
     ON b.source_id = 'https://ndlsearch.ndl.go.jp/books/R000000004-I' || (w->>'ndl_id') || '#material'
-  WHERE coalesce(w->>'ndl_id','') ~ '^[0-9]+
+  WHERE coalesce(w->>'ndl_id','') ~ '^[0-9]+$'
+  UNION
+  SELECT b.source_id
+  FROM works JOIN library_research_map.ndl_records b
+    ON lower(btrim(b.doi)) = lower(btrim(w->>'doi'))
+  WHERE coalesce(btrim(w->>'doi'),'') <> ''
+), candidates AS (
+  SELECT source_id FROM hits UNION SELECT source_id FROM identifiers
+)
+SELECT b.source_id,b.title,b.venue,b.publication_year,b.doi,coalesce(h.matched_names,0) AS matched_names
+FROM candidates c JOIN library_research_map.ndl_records b USING(source_id)
+LEFT JOIN hits h USING(source_id)
+ORDER BY b.source_id"""
 
 
 def norm(value):
