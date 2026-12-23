@@ -7,6 +7,7 @@ Change version suffixes for materialized view definition changes.
 """
 import os
 import sys
+from pathlib import Path
 
 STEPS = (
     """SET LOCAL statement_timeout = '90s'""",
@@ -101,6 +102,11 @@ def main():
             print("Refresh step", i, flush=True)
             cursor = conn.execute(sql)
         totals = cursor.fetchone()
+        # Keep the search ledger across NDL refreshes. Reinstall only
+        # additive schema objects in the same transaction as the snapshot.
+        migration = Path(__file__).with_name("person_search.sql").read_text(encoding="utf-8")
+        for statement in migration.split("\n-- next statement\n"):
+            conn.execute(statement)
         if not totals or not (totals[0] >= totals[1] >= totals[2] >= 0
                               and totals[3] >= totals[4] >= 0):
             raise RuntimeError("Invalid totals")
@@ -113,6 +119,24 @@ def main():
         row = check.execute(STEPS[-1]).fetchone()
         if row[0] != totals[0] or row[3:] != totals[3:]:
             raise RuntimeError("Counts changed")
+        # No person labels, queries, evidence links or DSNs in public logs.
+        stats = check.execute("""
+          SELECT count(*), count(DISTINCT name_key),
+                 count(*) FILTER (WHERE lane='new'),
+                 count(*) FILTER (WHERE lane='resume'),
+                 count(*) FILTER (WHERE next_stage IS NULL OR
+                     NOT (next_stage=ANY(search_stages_v1())))
+          FROM person_search_next_v1
+        """).fetchone()
+        if stats[0] != stats[1] or stats[0] != stats[2]+stats[3] or stats[4]:
+            raise RuntimeError("Search queue invariant failed")
+        sample = check.execute("""
+          SELECT count(*),count(DISTINCT review_key_v1(person_label))
+          FROM search_batch_v1(10,3)
+        """).fetchone()
+        if sample[0] != sample[1] or sample[0] > 13:
+            raise RuntimeError("Search batch invariant failed")
+        print("New and resumable names:", stats[2], stats[3])
         print("Names, available, prioritized, review pairs, title/year or DOI:", *row)
 
 
