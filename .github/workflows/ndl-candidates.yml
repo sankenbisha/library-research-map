@@ -1,0 +1,36 @@
+name: Private NDL candidate refresh
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'refresh_candidates.py'
+      - '.github/workflows/ndl-candidates.yml'
+  schedule:
+    - cron: '27 */6 * * *'
+  workflow_run:
+    workflows: ['Private NDL Neon collection']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: private-ndl-candidates
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'psycopg[binary]>=3.2,<4'
+      - name: Refresh private indexes and verify aggregate counts
+        env:
+          LRM_DATABASE_URL: ${{ secrets.LRM_DATABASE_URL }}
+        run: python refresh_candidates.py
