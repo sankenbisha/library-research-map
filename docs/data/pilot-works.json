@@ -2356,6 +2356,143 @@
       "affiliation_evidence": "https://tohoku.repo.nii.ac.jp/record/139634/files/0914-9791-2023-10-53.pdf#page=17",
       "affiliation_evidence_type": "same_publication",
       "data_source": "東北大学機関リポジトリ"
+    },
+    {
+      "title": "オンライン学習環境における大学生の学びと支援ニーズ : 千葉大学の学生を対象とした事例調査",
+      "doi": "10.20722/jcul.2131",
+      "year": 2022,
+      "venue": "大学図書館研究",
+      "volume": 120,
+      "issue": null,
+      "pages": null,
+      "authors": [
+        {
+          "name": "佐々木智穂",
+          "university": "千葉大学",
+          "affiliation": "千葉大学附属図書館学術コンテンツ課"
+        },
+        {
+          "name": "伊勢 幸恵",
+          "university": "千葉大学",
+          "affiliation": "千葉大学附属図書館利用支援企画課"
+        },
+        {
+          "name": "谷 奈穂",
+          "university": "千葉大学",
+          "affiliation": "千葉大学附属図書館利用支援企画課"
+        }
+      ],
+      "citations": null,
+      "source": "https://www.jstage.jst.go.jp/article/jcul/120/0/120_2131/_article/-char/ja",
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jcul/120/0/120_2131/_article/-char/ja",
+      "affiliation_evidence_type": "same_publication",
+      "data_source": "J-STAGE",
+      "article_id": "2131"
+    },
+    {
+      "title": "日本看護図書館協会の持続的発展のために",
+      "doi": "10.24459/jjnla.31.0_1",
+      "year": 2024,
+      "venue": "看護と情報：日本看護図書館協会会誌",
+      "volume": 31,
+      "issue": null,
+      "pages": "1-2",
+      "authors": [
+        {
+          "name": "井上 貴之",
+          "university": "岐阜県立看護大学",
+          "affiliation": "岐阜県立看護大学図書館"
+        }
+      ],
+      "citations": null,
+      "source": "https://www.jstage.jst.go.jp/article/jjnla/31/0/31_1/_article/-char/ja",
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jjnla/31/0/31_1/_article/-char/ja",
+      "affiliation_evidence_type": "same_publication",
+      "data_source": "J-STAGE"
+    },
+    {
+      "title": "東北大学における大学デジタルアーカイブの構築",
+      "doi": "10.24506/jsda.8.2_88",
+      "year": 2024,
+      "venue": "デジタルアーカイブ学会誌",
+      "volume": 8,
+      "issue": 2,
+      "pages": "88-91",
+      "authors": [
+        {
+          "name": "半澤 智絵",
+          "university": "東北大学",
+          "affiliation": "東北大学附属図書館 情報サービス課"
+        }
+      ],
+      "citations": null,
+      "source": "https://www.jstage.jst.go.jp/article/jsda/8/2/8_88/_article/-char/ja",
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jsda/8/2/8_88/_article/-char/ja",
+      "affiliation_evidence_type": "same_publication",
+      "data_source": "J-STAGE"
+    },
+    {
+      "title": "共立女子大学・短期大学図書館のICT機器紹介",
+      "doi": "10.18919/jkg.67.11_573",
+      "year": 2017,
+      "venue": "情報の科学と技術",
+      "volume": 67,
+      "issue": 11,
+      "pages": "573-576",
+      "authors": [
+        {
+          "name": "村居 昌俊",
+          "university": "共立女子大学",
+          "affiliation": "共立女子大学・共立女子短期大学 図書館"
+        }
+      ],
+      "citations": null,
+      "source": "https://www.jstage.jst.go.jp/article/jkg/67/11/67_573/_article/-char/ja/",
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jkg/67/11/67_573/_article/-char/ja/",
+      "affiliation_evidence_type": "same_publication",
+      "data_source": "J-STAGE"
+    },
+    {
+      "title": "東京理科大学神楽坂図書館（リニューアル），富士見図書室（新設）",
+      "doi": "10.20722/jcul.1478",
+      "year": 2016,
+      "venue": "大学図書館研究",
+      "volume": 104,
+      "issue": null,
+      "pages": "92-98",
+      "authors": [
+        {
+          "name": "狩野 延枝",
+          "university": "東京理科大学",
+          "affiliation": "東京理科大学神楽坂図書館"
+        }
+      ],
+      "citations": null,
+      "source": "https://www.jstage.jst.go.jp/article/jcul/104/0/104_1478/_article/-char/ja/",
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jcul/104/0/104_1478/_article/-char/ja/",
+      "affiliation_evidence_type": "same_publication",
+      "data_source": "J-STAGE"
+    },
+    {
+      "title": "図書館サポートサークルとの協働による小規模大学の読書推進活動 －長崎ウエスレヤン大学のエンベディッド・ライブラリアン－",
+      "doi": "10.20722/jcul.141",
+      "year": 2013,
+      "venue": "大学図書館研究",
+      "volume": 97,
+      "issue": null,
+      "pages": "29-38",
+      "authors": [
+        {
+          "name": "植松 久子",
+          "university": "長崎ウエスレヤン大学",
+          "affiliation": "長崎ウエスレヤン大学附属図書館"
+        }
+      ],
+      "citations": null,
+      "source": "https://www.jstage.jst.go.jp/article/jcul/97/0/97_141/_article/-char/ja",
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jcul/97/0/97_141/_article/-char/ja",
+      "affiliation_evidence_type": "same_publication",
+      "data_source": "J-STAGE"
     }
   ]
 }
