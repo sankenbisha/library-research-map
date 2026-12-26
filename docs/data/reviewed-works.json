@@ -1,0 +1,619 @@
+{
+  "version": 1,
+  "as_of": "2026-12-26",
+  "records": [
+    {
+      "title": "研究データメタデータの機関リポジトリ登録におけるGakuNin RDMとChatGPTの活用事例",
+      "doi": "10.18919/jkg.2024-005",
+      "year": 2024,
+      "venue": "情報の科学と技術",
+      "type": "特別号記事",
+      "authors": [
+        {
+          "university": "九州大学",
+          "name": "堀 優子",
+          "affiliation": "九州大学附属図書館"
+        },
+        {
+          "university": "九州大学",
+          "name": "平野 かおる",
+          "affiliation": "九州大学附属図書館"
+        },
+        {
+          "university": "九州大学",
+          "name": "芦北 卓也",
+          "affiliation": "九州大学附属図書館"
+        },
+        {
+          "university": "九州大学",
+          "name": "清水 敏之",
+          "affiliation": "九州大学附属図書館"
+        },
+        {
+          "university": "九州大学",
+          "name": "岡村 菜々子",
+          "affiliation": "九州大学附属図書館"
+        }
+      ],
+      "citations": null,
+      "volume": "74",
+      "issue": "Special_Issue",
+      "pages": null,
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jkg/74/Special_Issue/74_2024-005/_article/-char/ja",
+      "affiliation_evidence_type": "same_publication",
+      "data_source": "J-STAGE",
+      "article_id": "2024-005"
+    },
+    {
+      "title": "群馬大学附属図書館における光ディスクの利用 : 古文献等の保存と資料提供サービス",
+      "doi": "10.18919/jkg.42.1_58",
+      "year": 1992,
+      "venue": "情報の科学と技術",
+      "type": "特集記事",
+      "authors": [
+        {
+          "university": "群馬大学",
+          "name": "土師 守",
+          "affiliation": "群馬大学附属図書館"
+        },
+        {
+          "university": "群馬大学",
+          "name": "瀧澤 憲也",
+          "affiliation": "群馬大学附属図書館"
+        }
+      ],
+      "citations": null,
+      "volume": "42",
+      "issue": "1",
+      "pages": "58-64",
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jkg/42/1/42_KJ00002307933/_article/-char/ja",
+      "affiliation_evidence_type": "same_publication",
+      "data_source": "J-STAGE"
+    },
+    {
+      "title": "文献複写をめぐる最近の動向 : 大学図書館を中心に",
+      "doi": "10.18919/jkg.42.4_312",
+      "year": 1992,
+      "venue": "情報の科学と技術",
+      "type": "特集記事",
+      "authors": [
+        {
+          "university": "東京大学",
+          "name": "浅野 次郎",
+          "affiliation": "東京大学附属図書館"
+        }
+      ],
+      "citations": null,
+      "volume": "42",
+      "issue": "4",
+      "pages": "312-319",
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jkg/42/4/42_KJ00002307969/_article/-char/ja",
+      "affiliation_evidence_type": "same_publication",
+      "data_source": "J-STAGE"
+    },
+    {
+      "title": "学術資源の全国的保存システムと共同保存図書館",
+      "doi": "10.18919/jkg.43.11_996",
+      "year": 1993,
+      "venue": "情報の科学と技術",
+      "type": "特集記事",
+      "authors": [
+        {
+          "university": "筑波大学",
+          "name": "熊谷 俊夫",
+          "affiliation": "筑波大学図書館部"
+        },
+        {
+          "university": "筑波大学",
+          "name": "重里 信一",
+          "affiliation": "筑波大学図書館部"
+        }
+      ],
+      "citations": null,
+      "volume": "43",
+      "issue": "11",
+      "pages": "996-1005",
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jkg/43/11/43_KJ00002959220/_article/-char/ja/",
+      "affiliation_evidence_type": "same_publication",
+      "data_source": "J-STAGE"
+    },
+    {
+      "title": "中小規模大学図書館における派遣スタッフの活用",
+      "doi": "10.18919/jkg.57.7_347",
+      "year": 2007,
+      "venue": "情報の科学と技術",
+      "type": "特集記事",
+      "authors": [
+        {
+          "university": "流通科学大学",
+          "name": "槻本 正行",
+          "affiliation": "流通科学大学附属図書館"
+        }
+      ],
+      "citations": null,
+      "volume": "57",
+      "issue": "7",
+      "pages": "347-352",
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jkg/57/7/57_KJ00004622481/_article/-char/ja",
+      "affiliation_evidence_type": "same_publication",
+      "data_source": "J-STAGE"
+    },
+    {
+      "title": "慶應義塾大学における利用者調査の事例",
+      "doi": "10.18919/jkg.58.6_278",
+      "year": 2008,
+      "venue": "情報の科学と技術",
+      "type": "特集記事",
+      "authors": [
+        {
+          "university": "慶應義塾大学",
+          "name": "上岡 真紀子",
+          "affiliation": "慶應義塾大学理工学メディアセンター"
+        }
+      ],
+      "citations": null,
+      "volume": "58",
+      "issue": "6",
+      "pages": "278-284",
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jkg/58/6/58_KJ00004934142/_article/-char/ja",
+      "affiliation_evidence_type": "same_publication",
+      "data_source": "J-STAGE"
+    },
+    {
+      "title": "C22 日本の機関リポジトリから発信される学術情報の分析 : 「三大学図書館連携機関リポジトリ研修」の成果より",
+      "doi": "10.18919/jkg.65.3_107_1",
+      "year": 2015,
+      "venue": "情報の科学と技術",
+      "type": "一般発表概要",
+      "authors": [
+        {
+          "university": "千葉大学",
+          "name": "伊勢 幸恵",
+          "affiliation": "千葉大学附属図書館"
+        },
+        {
+          "university": "お茶の水女子大学",
+          "name": "餌取 直子",
+          "affiliation": "お茶の水女子大学図書情報課"
+        },
+        {
+          "university": "千葉大学",
+          "name": "中原 由美子",
+          "affiliation": "千葉大学附属図書館"
+        },
+        {
+          "university": "筑波大学",
+          "name": "新岡 美咲",
+          "affiliation": "筑波大学附属図書館"
+        },
+        {
+          "university": "横浜国立大学",
+          "name": "直江 千寿子",
+          "affiliation": "横浜国立大学附属図書館"
+        },
+        {
+          "university": "千葉大学",
+          "name": "武内 八重子",
+          "affiliation": "千葉大学附属図書館"
+        }
+      ],
+      "citations": null,
+      "volume": "65",
+      "issue": "3",
+      "pages": "107",
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jkg/65/3/65_KJ00009814174/_article/-char/ja",
+      "affiliation_evidence_type": "same_publication",
+      "data_source": "J-STAGE"
+    },
+    {
+      "title": "慶應義塾大学における図書館員の海外研修への取り組み",
+      "doi": "10.18919/jkg.67.8_405",
+      "year": 2017,
+      "venue": "情報の科学と技術",
+      "type": "特集記事",
+      "authors": [
+        {
+          "university": "慶應義塾大学",
+          "name": "関 秀行",
+          "affiliation": "慶應義塾大学湘南藤沢メディアセンター"
+        }
+      ],
+      "citations": null,
+      "volume": "67",
+      "issue": "8",
+      "pages": "405-409",
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jkg/67/8/67_405/_article/-char/ja",
+      "affiliation_evidence_type": "same_publication",
+      "data_source": "J-STAGE"
+    },
+    {
+      "title": "研究データ管理の実践を促進する人材育成環境の構築に向けて",
+      "doi": "10.18919/jkg.74.12_538",
+      "year": 2024,
+      "venue": "情報の科学と技術",
+      "type": "事例報告",
+      "authors": [
+        {
+          "university": "大阪大学",
+          "name": "神崎 隼人",
+          "affiliation": "大阪大学附属図書館"
+        }
+      ],
+      "citations": null,
+      "volume": "74",
+      "issue": "12",
+      "pages": "538-544",
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jkg/74/12/74_538/_article/-char/ja",
+      "affiliation_evidence_type": "same_publication",
+      "data_source": "J-STAGE"
+    },
+    {
+      "title": "大阪大学における研究データ管理教育の展開と実践的人材育成の展望，ベルリン自由大学との協働に向けて",
+      "doi": "10.18919/jkg.76.1_33",
+      "year": 2026,
+      "venue": "情報の科学と技術",
+      "type": "事例報告",
+      "authors": [
+        {
+          "university": "大阪大学",
+          "name": "ヴルガリス ニコラオス",
+          "affiliation": "大阪大学附属図書館研究開発室",
+          "orcid": "0000-0001-8927-1621"
+        },
+        {
+          "university": "大阪大学",
+          "name": "神崎 隼人",
+          "affiliation": "大阪大学附属図書館研究開発室"
+        }
+      ],
+      "citations": null,
+      "volume": "76",
+      "issue": "1",
+      "pages": "33-38",
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jkg/76/1/76_33/_article/-char/ja",
+      "affiliation_evidence_type": "same_publication",
+      "data_source": "J-STAGE"
+    },
+    {
+      "title": "研究データエコシステムの好循環を支えるガイドラインと教材の一体的開発－名古屋大学と大阪大学の連携－",
+      "doi": "10.18919/jkg.76.9_452",
+      "year": 2026,
+      "venue": "情報の科学と技術",
+      "type": "事例報告",
+      "authors": [
+        {
+          "university": "大阪大学",
+          "name": "ヴルガリス ニコラオス",
+          "affiliation": "大阪大学附属図書館研究開発室"
+        },
+        {
+          "university": "大阪大学",
+          "name": "神崎 隼人",
+          "affiliation": "大阪大学附属図書館研究開発室"
+        },
+        {
+          "university": "大阪大学",
+          "name": "前田 郁子",
+          "affiliation": "大阪大学附属図書館研究開発室"
+        }
+      ],
+      "citations": null,
+      "volume": "76",
+      "issue": "9",
+      "pages": "452-458",
+      "bibliographic_evidence": "https://www.jstage.jst.go.jp/article/jkg/76/9/76_452/_article/-char/ja",
+      "affiliation_evidence_type": "same_publication",
+      "data_source": "J-STAGE"
+    },
+    {
+      "title": "エンドユーザーのWeb探索行動―短期大学生の実験調査にもとづく情報評価モデルの構築",
+      "doi": "10.46895/lis.55.1",
+      "year": 2006,
+      "venue": "Library and Information Science",
+      "type": "原著論文",
+      "authors": [
+        {
+          "university": "名古屋柳城短期大学",
+          "name": "種市 淳子",
+          "affiliation": "名古屋柳城短期大学図書館"
+        },
+        {
+          "university": "名古屋大学",
+          "name": "逸村 裕",
+          "affiliation": "名古屋大学附属図書館研究開発室"
+        }
+      ],
+      "citations": null,
+      "volume": null,
+      "issue": "55",
+      "pages": "1-23",
+      "bibliographic_evidence": "https://www.libinformsci.com/10.46895/lis.55.1/index.html",
+      "affiliation_evidence_type": "same_publication",
+      "data_source": "三田図書館・情報学会"
+    },
+    {
+      "title": "10年後の大学図書館サービス",
+      "doi": "10.46895/lis.58.1",
+      "year": 2007,
+      "venue": "Library and Information Science",
+      "type": "原著論文",
+      "authors": [
+        {
+          "university": "東京大学",
+          "name": "佐藤 千春",
+          "affiliation": "東京大学附属図書館情報管理課資料契約係"
+        }
+      ],
+      "citations": null,
+      "volume": null,
+      "issue": "58",
+      "pages": "1-31",
+      "bibliographic_evidence": "https://www.libinformsci.com/10.46895/lis.58.1/index.html",
+      "affiliation_evidence_type": "same_publication",
+      "data_source": "三田図書館・情報学会"
+    },
+    {
+      "title": "ヘルスリテラシー研究と図書館情報学分野の関与―一般市民向け健康医学情報サービスの基盤として",
+      "doi": "10.46895/lis.59.117",
+      "year": 2008,
+      "venue": "Library and Information Science",
+      "type": "展望論文",
+      "authors": [
+        {
+          "university": "慶應義塾大学",
+          "name": "酒井 由紀子",
+          "affiliation": "慶應義塾大学信濃町メディアセンター"
+        }
+      ],
+      "citations": null,
+      "volume": null,
+      "issue": "59",
+      "pages": "117-146",
+      "bibliographic_evidence": "https://www.libinformsci.com/10.46895/lis.59.117/index.html",
+      "affiliation_evidence_type": "same_publication",
+      "data_source": "三田図書館・情報学会"
+    },
+    {
+      "title": "電子ジャーナルとオープンアクセス環境下における日本の医学研究者の論文利用および入手行動の特徴",
+      "doi": "10.46895/lis.61.59",
+      "year": 2009,
+      "venue": "Library and Information Science",
+      "type": "原著論文",
+      "authors": [
+        {
+          "university": "東北大学",
+          "name": "加藤 信哉",
+          "affiliation": "東北大学附属図書館"
+        },
+        {
+          "university": "名古屋大学",
+          "name": "三根 慎二",
+          "affiliation": "名古屋大学附属図書館研究開発室"
+        },
+        {
+          "university": "国立音楽大学",
+          "name": "森岡 倫子",
+          "affiliation": "国立音楽大学附属図書館"
+        },
+        {
+          "university": "慶應義塾大学",
+          "name": "酒井 由紀子",
+          "affiliation": "慶應義塾大学信濃町メディアセンター"
+        }
+      ],
+      "citations": null,
+      "volume": null,
+      "issue": "61",
+      "pages": "59-90",
+      "bibliographic_evidence": "https://www.libinformsci.com/10.46895/lis.61.59/index.html",
+      "affiliation_evidence_type": "same_publication",
+      "data_source": "三田図書館・情報学会"
+    },
+    {
+      "title": "健康医学情報を伝える日本語テキストのリーダビリティの改善とその評価―一般市民向け疾病説明テキストの読みやすさと内容理解のしやすさの改善実験",
+      "doi": "10.46895/lis.65.1",
+      "year": 2011,
+      "venue": "Library and Information Science",
+      "type": "原著論文",
+      "authors": [
+        {
+          "university": "慶應義塾大学",
+          "name": "酒井 由紀子",
+          "affiliation": "慶應義塾大学信濃町メディアセンター"
+        }
+      ],
+      "citations": null,
+      "volume": null,
+      "issue": "65",
+      "pages": "1-35",
+      "bibliographic_evidence": "https://www.libinformsci.com/10.46895/lis.65.1/index.html",
+      "affiliation_evidence_type": "same_publication",
+      "data_source": "三田図書館・情報学会"
+    },
+    {
+      "title": "アメリカの大学図書館におけるサブジェクトライブラリアン",
+      "doi": "10.46895/lis.71.27",
+      "year": 2014,
+      "venue": "Library and Information Science",
+      "type": "原著論文",
+      "authors": [
+        {
+          "university": "嘉悦大学",
+          "name": "山田 かおり",
+          "affiliation": "嘉悦大学情報メディアセンター"
+        }
+      ],
+      "citations": null,
+      "volume": null,
+      "issue": "71",
+      "pages": "27-50",
+      "bibliographic_evidence": "https://www.libinformsci.com/10.46895/lis.71.27/index.html",
+      "affiliation_evidence_type": "same_publication",
+      "data_source": "三田図書館・情報学会"
+    },
+    {
+      "title": "大学教育における教員と図書館員の連携構築に関するシステマティック・レビュー―図書館情報学分野における情報リテラシー教育に関する英語論文の分析をもとに",
+      "doi": "10.46895/lis.77.51",
+      "year": 2017,
+      "venue": "Library and Information Science",
+      "type": "原著論文",
+      "authors": [
+        {
+          "university": "三重大学",
+          "name": "長澤 多代",
+          "affiliation": "三重大学附属図書館研究開発室"
+        }
+      ],
+      "citations": null,
+      "volume": null,
+      "issue": "77",
+      "pages": "51-86",
+      "bibliographic_evidence": "https://www.libinformsci.com/10.46895/lis.77.51/index.html",
+      "affiliation_evidence_type": "same_publication",
+      "data_source": "三田図書館・情報学会"
+    },
+    {
+      "title": "早稲田大学図書館と慶應義塾大学メディアセンターのシステム共同運用",
+      "doi": null,
+      "year": 2017,
+      "venue": "ふみくら : 早稲田大学図書館報",
+      "type": "館報記事",
+      "authors": [
+        {
+          "university": "早稲田大学",
+          "name": "長谷川 敦史",
+          "affiliation": "早稲田大学図書館総務課",
+          "affiliation_evidence": "https://www.waseda.jp/library/news/2017/11/06/4273/"
+        }
+      ],
+      "citations": null,
+      "volume": null,
+      "issue": "92",
+      "pages": null,
+      "bibliographic_evidence": "https://hdl.handle.net/2065/00056133",
+      "affiliation_evidence_type": "same_publication",
+      "data_source": "ふみくら"
+    },
+    {
+      "title": "所沢図書館ラーニング・コモンズ開設",
+      "doi": null,
+      "year": 2017,
+      "venue": "ふみくら : 早稲田大学図書館報",
+      "type": "館報記事",
+      "authors": [
+        {
+          "university": "早稲田大学",
+          "name": "小川 渡",
+          "affiliation": "早稲田大学所沢図書館",
+          "affiliation_evidence": "https://www.waseda.jp/library/news/2017/11/06/4273/"
+        }
+      ],
+      "citations": null,
+      "volume": null,
+      "issue": "92",
+      "pages": null,
+      "bibliographic_evidence": "https://hdl.handle.net/2065/00056134",
+      "affiliation_evidence_type": "same_publication",
+      "data_source": "ふみくら"
+    },
+    {
+      "title": "大学図書館における「脱出ゲーム」とゲーミフィケーションの可能性",
+      "doi": null,
+      "year": 2015,
+      "venue": "ふみくら : 早稲田大学図書館報",
+      "type": "館報記事",
+      "authors": [
+        {
+          "university": "早稲田大学",
+          "name": "長谷川 敦史",
+          "affiliation": "早稲田大学図書館利用者支援課"
+        }
+      ],
+      "citations": null,
+      "volume": null,
+      "issue": "87",
+      "pages": "2-4",
+      "bibliographic_evidence": "https://waseda.repo.nii.ac.jp/record/34693/files/fumikura_87_hasegawa.pdf",
+      "affiliation_evidence_type": "same_publication",
+      "data_source": "ふみくら"
+    },
+    {
+      "title": "「インタビュー法」授業受講とグループインタビューの実践を経験して",
+      "doi": null,
+      "year": 2011,
+      "venue": "MediaNet",
+      "type": "館報記事",
+      "authors": [
+        {
+          "university": "慶應義塾大学",
+          "name": "保坂 睦",
+          "affiliation": "慶應義塾大学メディアセンター本部"
+        },
+        {
+          "university": "慶應義塾大学",
+          "name": "新保 佳子",
+          "affiliation": "慶應義塾大学湘南藤沢メディアセンター"
+        }
+      ],
+      "citations": null,
+      "volume": null,
+      "issue": "18",
+      "pages": "48-51",
+      "bibliographic_evidence": "https://www2.lib.keio.ac.jp/publication/medianet/article/pdf/01800480.pdf",
+      "affiliation_evidence_type": "same_publication",
+      "data_source": "MediaNet"
+    },
+    {
+      "title": "東北大学附属図書館2024年度企画展「源氏物語 : みやびの継承」実施報告",
+      "doi": null,
+      "year": 2025,
+      "venue": "東北大学附属図書館調査研究室年報",
+      "type": "実施報告",
+      "authors": [
+        {
+          "name": "加藤 舞",
+          "affiliation_evidence": "https://www.janul.jp/ja/news/20251223",
+          "university": "東北大学",
+          "affiliation": "東北大学附属図書館（別資料で勤務歴を確認）"
+        },
+        {
+          "name": "小林 千夏",
+          "affiliation_evidence": "https://shiken.bureau.tohoku.ac.jp/shigoto/syokusyu/gm08/",
+          "university": "東北大学",
+          "affiliation": "東北大学附属図書館（別資料で勤務歴を確認）"
+        },
+        {
+          "name": "柳原 幸子",
+          "affiliation_evidence": "https://www.library.tohoku.ac.jp/news/2026/20261027.html",
+          "university": "東北大学",
+          "affiliation": "東北大学附属図書館（別資料で勤務歴を確認）"
+        },
+        {
+          "name": "武田 小百合",
+          "affiliation_evidence": "https://www.library.tohoku.ac.jp/news/2021/20220315_siryo.pdf#page=20",
+          "university": "東北大学",
+          "affiliation": "東北大学附属図書館（別資料で勤務歴を確認）"
+        },
+        {
+          "name": "泊川 晃",
+          "affiliation_evidence": "https://www.library.tohoku.ac.jp/about/files/jigyo_rep2025.pdf#page=18",
+          "university": "東北大学",
+          "affiliation": "東北大学附属図書館（別資料で勤務歴を確認）"
+        },
+        {
+          "name": "渡部 知美",
+          "affiliation_evidence": "https://mol.medicalonline.jp/archive/search?issue=1&jo=dc3itoky&vo=68&ye=2021",
+          "university": "東北大学",
+          "affiliation": "東北大学附属図書館（別資料で勤務歴を確認）"
+        }
+      ],
+      "citations": null,
+      "issue": "12",
+      "pages": "57-68",
+      "ndl_id": "035051612",
+      "bibliographic_evidence": "https://tohoku.repo.nii.ac.jp/record/2003635/files/12_p57-68_B01_TenjiWG.pdf",
+      "data_source": "東北大学機関リポジトリ",
+      "affiliation_evidence_type": "other_publication"
+    }
+  ]
+}
